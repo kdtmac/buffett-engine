@@ -1,0 +1,1595 @@
+{
+  "schema_version": "1.0",
+  "ticker": "AAPL",
+  "market": "US",
+  "company_name": "Apple Inc.",
+  "currency": "USD",
+  "fetched_at": "2026-09-23T05:51:35+00:00",
+  "price": {
+    "value": 339.75,
+    "currency": "USD",
+    "source": "akshare(新浪美股日线)",
+    "as_of": "2026-09-22"
+  },
+  "series": {
+    "revenue": [
+      {
+        "year": 2017,
+        "value": 229234000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 265595000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 260174000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 274515000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 365817000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 394328000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 383285000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 391035000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 416161000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "gross_profit": [
+      {
+        "year": 2007,
+        "value": 8154000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2009 10-K"
+        }
+      },
+      {
+        "year": 2008,
+        "value": 13197000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2010 10-K"
+        }
+      },
+      {
+        "year": 2009,
+        "value": 17222000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2011 10-K"
+        }
+      },
+      {
+        "year": 2010,
+        "value": 25684000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2012 10-K"
+        }
+      },
+      {
+        "year": 2011,
+        "value": 43818000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2013 10-K"
+        }
+      },
+      {
+        "year": 2012,
+        "value": 68662000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2014 10-K"
+        }
+      },
+      {
+        "year": 2013,
+        "value": 64304000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2015 10-K"
+        }
+      },
+      {
+        "year": 2014,
+        "value": 70537000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2016 10-K"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 93626000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 84263000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 88186000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 101839000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 98392000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 104956000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 152836000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 170782000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 169148000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 180683000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 195201000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:GrossProfit",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "net_income": [
+      {
+        "year": 2007,
+        "value": 3496000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2009 10-K"
+        }
+      },
+      {
+        "year": 2008,
+        "value": 6119000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2010 10-K"
+        }
+      },
+      {
+        "year": 2009,
+        "value": 8235000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2011 10-K"
+        }
+      },
+      {
+        "year": 2010,
+        "value": 14013000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2012 10-K"
+        }
+      },
+      {
+        "year": 2011,
+        "value": 25922000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2013 10-K"
+        }
+      },
+      {
+        "year": 2012,
+        "value": 41733000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2014 10-K"
+        }
+      },
+      {
+        "year": 2013,
+        "value": 37037000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2015 10-K"
+        }
+      },
+      {
+        "year": 2014,
+        "value": 39510000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2016 10-K"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 53394000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 45687000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 48351000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 59531000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 55256000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 57411000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 94680000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 99803000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 96995000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 93736000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 112010000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetIncomeLoss",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "shareholders_equity": [
+      {
+        "year": 2006,
+        "value": 9984000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2009 10-K"
+        }
+      },
+      {
+        "year": 2007,
+        "value": 14531000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2010 10-K"
+        }
+      },
+      {
+        "year": 2008,
+        "value": 22297000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2011 10-K"
+        }
+      },
+      {
+        "year": 2009,
+        "value": 31640000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2012 10-K"
+        }
+      },
+      {
+        "year": 2010,
+        "value": 47791000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2013 10-K"
+        }
+      },
+      {
+        "year": 2011,
+        "value": 76615000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2014 10-K"
+        }
+      },
+      {
+        "year": 2012,
+        "value": 118210000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2015 10-K"
+        }
+      },
+      {
+        "year": 2013,
+        "value": 123549000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2016 10-K"
+        }
+      },
+      {
+        "year": 2014,
+        "value": 111547000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 119355000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 128249000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 134047000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 107147000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 90488000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 65339000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 63090000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 50672000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 62146000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 56950000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 73733000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:StockholdersEquity",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "operating_cash_flow": [
+      {
+        "year": 2007,
+        "value": 5470000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2009 10-K"
+        }
+      },
+      {
+        "year": 2008,
+        "value": 9596000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2010 10-K"
+        }
+      },
+      {
+        "year": 2009,
+        "value": 10159000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2011 10-K"
+        }
+      },
+      {
+        "year": 2010,
+        "value": 18595000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2012 10-K"
+        }
+      },
+      {
+        "year": 2011,
+        "value": 37529000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2013 10-K"
+        }
+      },
+      {
+        "year": 2012,
+        "value": 50856000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2013 10-K"
+        }
+      },
+      {
+        "year": 2013,
+        "value": 53666000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2013 10-K"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 81266000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 66231000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 64225000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 77434000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 69391000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 80674000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 104038000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 122151000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 110543000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 118254000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 111482000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "capex": [
+      {
+        "year": 2013,
+        "value": 8165000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2015 10-K"
+        }
+      },
+      {
+        "year": 2014,
+        "value": 9571000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2016 10-K"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 11247000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 12734000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 12451000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 13313000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 10495000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 7309000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 11085000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 10708000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 10959000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 9447000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 12715000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "depreciation_amortization": [
+      {
+        "year": 2015,
+        "value": 9200000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 10505000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 10157000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 10903000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 12547000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 11056000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 11284000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 11104000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 11519000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 11445000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 11698000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "long_term_debt": [
+      {
+        "year": 2014,
+        "value": 28987000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2015 10-K"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 53329000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2016 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 75427000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 97207000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 93735000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 91807000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 98667000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 109106000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 98959000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 95281000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 85750000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 78328000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "cash": [
+      {
+        "year": 2006,
+        "value": 6392000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2009 10-K"
+        }
+      },
+      {
+        "year": 2007,
+        "value": 9352000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2010 10-K"
+        }
+      },
+      {
+        "year": 2008,
+        "value": 11875000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2011 10-K"
+        }
+      },
+      {
+        "year": 2009,
+        "value": 5263000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2012 10-K"
+        }
+      },
+      {
+        "year": 2010,
+        "value": 11261000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2013 10-K"
+        }
+      },
+      {
+        "year": 2011,
+        "value": 9815000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2014 10-K"
+        }
+      },
+      {
+        "year": 2012,
+        "value": 10746000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2015 10-K"
+        }
+      },
+      {
+        "year": 2013,
+        "value": 14259000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2016 10-K"
+        }
+      },
+      {
+        "year": 2014,
+        "value": 13844000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 21120000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 20484000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 20289000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 25913000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 48844000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 38016000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 34940000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 23646000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 29965000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 29943000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 35934000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "eps_diluted": [
+      {
+        "year": 2007,
+        "value": 3.93,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2009 10-K"
+        }
+      },
+      {
+        "year": 2008,
+        "value": 6.78,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2010 10-K"
+        }
+      },
+      {
+        "year": 2009,
+        "value": 9.08,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2011 10-K"
+        }
+      },
+      {
+        "year": 2010,
+        "value": 15.15,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2012 10-K"
+        }
+      },
+      {
+        "year": 2011,
+        "value": 27.68,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2013 10-K"
+        }
+      },
+      {
+        "year": 2012,
+        "value": 6.31,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2014 10-K"
+        }
+      },
+      {
+        "year": 2013,
+        "value": 5.68,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2015 10-K"
+        }
+      },
+      {
+        "year": 2014,
+        "value": 6.45,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2016 10-K"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 9.22,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 8.31,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 9.21,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 2.98,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 2.97,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 3.28,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 5.61,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 6.11,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 6.13,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 6.08,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 7.46,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ],
+    "dividends": [
+      {
+        "year": 2013,
+        "value": 10528000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2014 10-K"
+        }
+      },
+      {
+        "year": 2014,
+        "value": 11031000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2015 10-K"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 11561000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2017 10-K"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 12150000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2018 10-K"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 12769000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2019 10-K"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 13712000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2020 10-K"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 14119000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2021 10-K"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 14081000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2022 10-K"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 14467000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2023 10-K"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 14841000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2024 10-K"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 15025000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 15234000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2025 10-K"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 15421000000.0,
+        "provenance": {
+          "source": "SEC EDGAR",
+          "tag": "us-gaap:PaymentsOfDividends",
+          "fiscal_period": "FY2025 10-K"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1127 @@
+{
+  "schema_version": "1.0",
+  "ticker": "600519",
+  "market": "CN",
+  "company_name": "贵州茅台",
+  "currency": "CNY",
+  "fetched_at": "2026-09-23T06:00:16+00:00",
+  "price": {
+    "value": 1253.8,
+    "currency": "CNY",
+    "source": "baostock",
+    "as_of": "2026-09-22"
+  },
+  "series": {
+    "revenue": [
+      {
+        "year": 2014,
+        "value": 32217213741.08,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 33446859045.58,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 40155084412.93,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 61062756866.16,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 77199384110.22,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 88854337488.76,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 97993240501.21,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 109464278563.89,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 127553959355.97,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 150560330316.45,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 174144069958.25,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 172054171890.91,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ],
+    "gross_profit": [
+      {
+        "year": 2014,
+        "value": 29878663208.75,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 30908521596.52,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 36744980326.96,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 55122320494.19,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 70676462276.45,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 81424323543.64,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 89839239024.93001,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 100480900753.93,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 117460490739.34,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 138693056464.67,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 160354587590.27,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 157161894320.0,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.TOTAL_OPERATE_INCOME-OPERATE_COST",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ],
+    "net_income": [
+      {
+        "year": 2014,
+        "value": 15349804322.27,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 15503090276.38,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 16718362734.16,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 27079360255.74,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 35203625263.22,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 41206471014.43,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 46697285429.81,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 52460144378.16,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 62717467870.12,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 74734071550.75,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 86228146421.62,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 82320067101.68,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.PARENT_NETPROFIT",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ],
+    "eps_diluted": [
+      {
+        "year": 2014,
+        "value": 12.22,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 12.34,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 13.31,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 21.56,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 28.02,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 32.8,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 37.17,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 41.76,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 49.93,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 59.49,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 68.64,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 65.66,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:利润表.DILUTED_EPS|BASIC_EPS",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ],
+    "shareholders_equity": [
+      {
+        "year": 2014,
+        "value": 53430402446.09,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 63925978438.99,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 72894137783.25,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 91451522828.96,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 112838564332.05,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 136010349875.11,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 161322735087.56,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 189539368797.29,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 197480041239.46,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 215668571607.43,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 233105984399.47,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 244637811032.18,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.TOTAL_PARENT_EQUITY",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ],
+    "cash": [
+      {
+        "year": 2014,
+        "value": 27710717680.21,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 36800749895.06,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 66854962118.22,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 87868869913.34,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 112074791420.06,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 13251817237.85,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 36091090060.9,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 51810243607.11,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 58274318733.23,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 69070136376.12,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 59295822956.89,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 51690610946.5,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.MONETARYFUNDS",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ],
+    "long_term_debt": [
+      {
+        "year": 2017,
+        "value": 15570000.0,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:资产负债表.LONG_PAYABLE",
+          "fiscal_period": "2017年报"
+        }
+      }
+    ],
+    "operating_cash_flow": [
+      {
+        "year": 2014,
+        "value": 12632522436.6,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 17436340141.72,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 37451249647.05,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 22153036084.13,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 41385234406.72,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 45210612632.56,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 51669068693.03,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 64028676147.37,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 36698595830.03,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 66593247721.09,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 92463692168.43,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 61522204989.35,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.NETCASH_OPERATE",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ],
+    "capex": [
+      {
+        "year": 2014,
+        "value": 4431065066.05,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 2061470481.32,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 1019178136.92,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 1125017192.45,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 1606750226.28,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 3148864661.38,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 2089769498.78,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 3408784532.01,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 5306546416.54,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 2619755888.79,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 4678712053.56,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 3127594916.41,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.CONSTRUCT_LONG_ITEM|CONSTRUCT_LONG_ASSET",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ],
+    "depreciation_amortization": [
+      {
+        "year": 2014,
+        "value": 756799960.66,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 848146697.73,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 934194672.1999999,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 1125834541.19,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 1175425496.4199998,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 1243478446.87,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 1316868379.36,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 1581214251.3100002,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE+USERIGHT_ASSET_AMORTIZE",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 1688450307.07,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE+USERIGHT_ASSET_AMORTIZE",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 1937416307.0,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE+USERIGHT_ASSET_AMORTIZE",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 2085019615.1200001,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE+USERIGHT_ASSET_AMORTIZE",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 2259387054.28,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.FA_IR_DEPR+IA_AMORTIZE+LPE_AMORTIZE+USERIGHT_ASSET_AMORTIZE",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ],
+    "dividends": [
+      {
+        "year": 2014,
+        "value": 5121609336.33,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2014年报"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 5554101966.61,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2015年报"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 8350512252.23,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2016年报"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 8905177880.8,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2017年报"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 16441093160.06,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2018年报"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 20117402829.22,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2019年报"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 24091029750.51,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2020年报"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 26476019839.37,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2021年报"
+        }
+      },
+      {
+        "year": 2022,
+        "value": 57370196191.46,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2022年报"
+        }
+      },
+      {
+        "year": 2023,
+        "value": 58754786730.01,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2023年报"
+        }
+      },
+      {
+        "year": 2024,
+        "value": 70951027702.94,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2024年报"
+        }
+      },
+      {
+        "year": 2025,
+        "value": 67241733345.45,
+        "provenance": {
+          "source": "akshare(东方财富)",
+          "tag": "em:现金流量表.ASSIGN_DIVIDEND_PORFIT",
+          "fiscal_period": "2025年报"
+        }
+      }
+    ]
+  }
+}

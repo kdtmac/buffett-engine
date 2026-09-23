@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "buffett-engine-datasource"
+version = "0.1.0"
+description = "Data acquisition layer for buffett-engine (SEC EDGAR / akshare / baostock)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "kdtmac" }]
+dependencies = [
+    "akshare>=1.14",
+    "baostock>=0.8.8",
+    "requests>=2.31",
+    "pydantic>=2.5",
+    "typer>=0.12",
+]
+
+[project.scripts]
+buffett-fetch = "buffett_datasource.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]

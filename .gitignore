@@ -1,0 +1,30 @@
+# ---- 数据缓存（真实抓取结果不进仓库） ----
+data/cache/
+# 注意: examples/ 下的示例 JSON 是显式拷贝的，受此规则不影响
+
+# ---- Go ----
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/vale
+engine/vale
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+
+# ---- 工具/系统 ----
+nul
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

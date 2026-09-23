@@ -1,0 +1,46 @@
+# buffett-engine 估值规则默认配置（人类可读版）
+# Go 引擎实际解析的是同目录 default.json（零依赖，标准库 encoding/json）。
+# 修改阈值时请两边同步，或通过 --config 指向自定义 JSON。
+
+# ---- 盈利可预测性硬门槛 ----
+years_target: 10          # 目标分析年数
+years_min: 7              # 可容忍下限（不足则淘汰）
+max_loss_years: 0         # 允许的归母净利润亏损年数
+max_decline_years: 1      # 允许的净利润负增长年数
+
+# ---- 护城河质量分 ----
+roe_threshold: 0.15       # ROE 达标线
+roic_threshold: 0.15      # ROIC 均值达标线
+gross_margin_spread_max_pp: 10.0  # 毛利率 10 年波动(最大-最小)上限，单位 pp
+
+# ---- 杠杆 ----
+debt_to_income_max: 4.0      # 长期债务 ≤ N × 年均净利润
+net_debt_ebitda_max: 2.5     # 或 Net Debt/EBITDA ≤ N
+
+# ---- 可持续增长率 ----
+growth_cap: 0.15
+growth_floor: 0.0
+
+# ---- 主估值（Buffettology 未来收益率反推） ----
+pe_cap: 25.0                          # PE_target 天花板
+oe_implied_pe_required_yield: 0.15    # 兜底 PE = 1/要求 OE 收益率（缺历史 PE 行情序列时）
+buy_return: 0.15        # 隐含年化 ≥ 此值 → 买入参考区间
+watch_return: 0.12      # 隐含年化 ≥ 此值 → 观察持有；否则放弃
+
+# ---- 安全边际分档（现价 / 内在价值） ----
+deep_buy_discount: 0.65
+buy_discount: 0.85
+
+# ---- 股权债券对照 ----
+equity_bond_spread_min_pp: 2.0   # E/P 与 10Y 国债利差低于此值告警
+
+# ---- 10 年期国债收益率锚（美股用美债，A股/港股用中债）----
+treasury_yield_us: 0.030
+treasury_yield_cn: 0.018
+treasury_yield_hk: 0.018
+
+# ---- 其他 ----
+graham_coefficient: 22.5         # Graham Number 系数
+oe_lookback_years: 5             # Owner Earnings 均值窗口
+horizon_years: 10                # 估值持有期
+delta_wc_default: 0.0            # 未采集营运资本时的 ΔWC 默认假设
