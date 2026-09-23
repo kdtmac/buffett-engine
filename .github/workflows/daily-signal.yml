@@ -1,0 +1,30 @@
+name: daily-signal-513870
+
+on:
+  schedule:
+    # 北京时间每周一至五 17:17（= UTC 09:17），A 股收盘后
+    - cron: '17 9 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements-signals.txt
+
+      - name: Run 513870 daily signal
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          PYTHONIOENCODING: utf-8
+        run: python signals/signal_513870.py
