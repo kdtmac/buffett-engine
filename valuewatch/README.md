@@ -49,3 +49,15 @@ python3 -m valuewatch.research --as-of 2026-12-18 --events
 3. [strategy.py](strategy.py) 仅处理传入的数据和预算。[mail.py](mail.py) 只在发信步骤读取私人仓位。Yahoo 行情用 close，A 港股价格会受除权影响，单日跳变超过35%或行情超过5天、估值超过10天即停评。接口变更或异常时会缺项，请核对邮件所列来源。
 4. [history.py](history.py) 在邮件服务器接收后，将日期、版本、代码、价格、峰值、回撤、PE、分位、利率、档位及公共模型仓位写入独立的 `valuewatch-history` 分支。发送已确认的日报在 snapshots 目录，未确认的采集结果单独放在 observations，不会阻塞当天补发。两处均按日只创建一次，不写用户持仓和邮件信息。需要 Actions 具备仓库内容写权限。公共仓库长期无活动可能被 GitHub 自动停用，届时在 Actions 页面重新启用。请定期检查 [计划任务状态](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)。
 5. 每次修改前重跑离线测试和 [同口径回放](RESEARCH.md)。先按版本分组检验新样本，关注最差下行、样本数量及缺失覆盖率，再决定是否调整参数，避免在少数成功案例上反复调参。
+
+## 实盘信号的后续检验
+
+每月1日及工作流首次部署时，Actions 运行摘要会按模型版本和代码展示信号出现后 21、63、252 个报价日的涨跌中位数、最大峰谷回撤、待满期及中断数量。统计覆盖归档的公共模型信号，当日确认记录优先于未确认记录，绝不使用实际持仓。换版本不重复归因，连续正目标只记一次。价格样本稀疏、复权变动和交易成本都会影响解释。不会根据少数胜负自动改变仓位。
+
+可在项目根目录离线复核已下载的快照。在另一目录检出历史分支，用以下命令读取。
+
+```sh
+git fetch origin valuewatch-history
+git worktree add --detach ../signal-history origin/valuewatch-history
+python3 -m valuewatch.review ../signal-history
+```
