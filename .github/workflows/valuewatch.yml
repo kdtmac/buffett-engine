@@ -47,6 +47,7 @@ jobs:
         id: mail
         if: ${{ !cancelled() && !inputs.dry_run && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
         env:
+          QQ_MAIL: ${{ secrets.QQ_MAIL }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -55,10 +56,12 @@ jobs:
           VALUEWATCH_PORTFOLIO: ${{ secrets.VALUEWATCH_PORTFOLIO }}
         run: python3 -m valuewatch --deliver "$RUNNER_TEMP/watch"
       - name: Archive only public model signals
-        if: steps.mail.outcome == 'success'
+        if: ${{ !cancelled() && !inputs.dry_run && steps.scan.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if test -f "$RUNNER_TEMP/watch/sent"; then
             python3 -m valuewatch.history publish "$RUNNER_TEMP/watch/public.json"
+          elif test -f "$RUNNER_TEMP/watch/public.json"; then
+            python3 -m valuewatch.history observe "$RUNNER_TEMP/watch/public.json"
           fi

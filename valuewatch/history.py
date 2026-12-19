@@ -81,12 +81,13 @@ def public(data):
     return {"date": day.isoformat(), "version": version, "rows": rows}
 
 
-def _path(day):
-    return f"/contents/snapshots/{day:%Y/%m/%d}.json"
+def _path(day, pending=False):
+    folder = "observations" if pending else "snapshots"
+    return f"/contents/{folder}/{day:%Y/%m/%d}.json"
 
 
-def _read(day):
-    entry = _api(_path(day) + "?ref=" + BRANCH)
+def _read(day, pending=False):
+    entry = _api(_path(day, pending) + "?ref=" + BRANCH)
     if entry is None:
         return None
     if entry["type"] != "file" or entry["encoding"] != "base64":
@@ -106,8 +107,8 @@ def previous(today=None):
         return {}
 
 
-def publish(data):
-    """Create one immutable file following successful SMTP delivery."""
+def publish(data, pending=False):
+    """Keep unconfirmed observations separate so a mail retry stays possible."""
     snapshot = public(data)
     day = _day(snapshot["date"])
     sha = os.environ.get("GITHUB_SHA", "")
@@ -118,11 +119,11 @@ def publish(data):
         branch = _api("/git/refs", "POST", {"ref": REF, "sha": sha})
     if branch["ref"] != REF:
         raise ValueError("Unexpected history ref")
-    if _read(day):
+    if _read(day, pending):
         return
     payload = json.dumps(snapshot, separators=(",", ":"), allow_nan=False) + "\n"
     # No existing file SHA: a racing writer cannot silently overwrite history.
-    _api(_path(day), "PUT", {
+    _api(_path(day, pending), "PUT", {
         "branch": BRANCH, "message": "Market snapshot " + day.isoformat(),
         "content": base64.b64encode(payload.encode()).decode(),
     })
@@ -130,14 +131,14 @@ def publish(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("previous", "publish"))
+    parser.add_argument("operation", choices=("previous", "publish", "observe"))
     parser.add_argument("file", type=Path)
     args = parser.parse_args()
     try:
         if args.operation == "previous":
             args.file.write_text(json.dumps(previous()), encoding="utf-8")
         else:
-            publish(json.loads(args.file.read_text(encoding="utf-8")))
+            publish(json.loads(args.file.read_text(encoding="utf-8")), pending=args.operation == "observe")
     except Exception as exc:
         print(f"::error::日报历史操作失败（{type(exc).__name__}）")
         return 1

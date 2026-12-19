@@ -131,11 +131,30 @@ def render(bundle, raw=""):
     return subject, "\n".join(text), "".join(html)
 
 
-def send(content):
+class MissingMailSettings(ValueError):
+    """No configured delivery path, safe to report without naming the recipient."""
+
+
+def credentials():
+    single = os.getenv("QQ_MAIL", "").strip()
+    if single:
+        user, password = [v.strip() for v in single.splitlines() if v.strip()]
+        if not re.fullmatch(r"[a-zA-Z0-9._+-]+@(?:vip\.)?qq\.com", user, re.I):
+            raise ValueError("QQ_MAIL 格式错误")
+        # A combined credential is bound to the QQ endpoint and can only mail itself.
+        return "smtp.qq.com", 465, user, password, user
+    if not all(os.environ.get(k, "").strip() for k in ("SMTP_HOST","SMTP_USER","SMTP_PASS","MAIL_TO")):
+        raise MissingMailSettings
+
     host, user, password, to = (os.environ[k].strip() for k in ("SMTP_HOST","SMTP_USER","SMTP_PASS","MAIL_TO"))
     port = int(os.environ.get("SMTP_PORT") or 465)
     if not host or not user or not password or not re.fullmatch(r"[a-zA-Z0-9._+-]+@(?:vip\.)?qq\.com", to, re.I):
         raise ValueError("需配置单个 QQ 收件人和发信参数")
+    return host, port, user, password, to
+
+
+def send(content):
+    host, port, user, password, to = credentials()
     msg = EmailMessage()
     msg["From"], msg["To"], msg["Subject"] = user, to, content[0]
     msg.set_content(content[1])

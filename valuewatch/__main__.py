@@ -51,6 +51,9 @@ def main():
             (path/"sent").touch()
             print("QQ 邮件已获 SMTP 服务器接收")
             return 0
+        except mail.MissingMailSettings:
+            print("::error::缺少发信配置。在本仓库添加 QQ_MAIL Secret，分两行填 QQ 邮箱和 SMTP 授权码。")
+            return 1
         except Exception as exc:
             print(f"::error::QQ 邮件未确认发送，请核对 SMTP 配置及单个 QQ 收件人（{type(exc).__name__}）")
             return 1
@@ -72,6 +75,15 @@ def main():
         rows = bundle["rows"]
         unavailable = [r["symbol"] for r in rows if r["status"]=="missing"]
         print(f'覆盖 {len(rows)} 项，候选 {sum(r["target"]>0 for r in rows)} 项')
+        if os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+                print("## 全球低估日报 ·", bundle["time"], "北京时间", file=out)
+                print("以下为公开模型的累计上限，未扣除实际持仓。没有信号时暂停新增。", file=out)
+                print("\n|工具|收盘日期|回撤|模型上限|原因|\n|---|---|---:|---:|---|", file=out)
+                for row in sorted(rows, key=lambda r: -r["target"]):
+                    dd = "—" if row["dd"] is None else f"{row['dd']:.1f}%"
+                    print(f"|{row['name']} {row['trade']}|{row['asof'] or '—'}|{dd}|"
+                          f"{row['target']:g}%|{row['reason']}|", file=out)
         if unavailable:
             print("::warning::数据不足 " + ", ".join(unavailable))
         if len(unavailable) >= len(rows)/2:

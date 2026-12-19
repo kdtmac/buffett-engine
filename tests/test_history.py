@@ -69,3 +69,12 @@ class HistoryTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 h.publish(snapshot())
         api.assert_not_called()
+
+class Pending(unittest.TestCase):
+    @patch.dict("os.environ", {"GITHUB_SHA": "a"*40, "GITHUB_REF": "refs/heads/main"}, clear=True)
+    @patch.object(h, "_api")
+    def test_pending_does_not_block_retry(self, api):
+        api.side_effect = [{"ref": h.REF}, None, {}, None, None]
+        h.publish(snapshot(), pending=True)
+        self.assertIn("observations/", api.call_args_list[2].args[0])
+        self.assertEqual(h.previous(date(2026,12,19)), {})

@@ -116,3 +116,17 @@ class Delivery(unittest.TestCase):
                 self.assertEqual(app.main(),0)
                 self.assertEqual(send.call_count,1)
 
+
+class SingleMailbox(unittest.TestCase):
+    @patch.dict(os.environ, {"QQ_MAIL":"test@qq.com\r\nmockpass\n", "SMTP_HOST":"wrong.example"}, clear=True)
+    def test_fixed_endpoint(self):
+        self.assertEqual(mail.credentials(), ("smtp.qq.com",465,"test@qq.com","mockpass","test@qq.com"))
+
+    @patch.dict(os.environ, {}, clear=True)
+    def test_invalid_credentials(self):
+        with self.assertRaises(mail.MissingMailSettings):
+            mail.credentials()
+        for v in ("missing-second-line","someone@example.org\npassword","a@qq.com\nkey\nextra"):
+            os.environ["QQ_MAIL"] = v
+            with self.assertRaises(ValueError):
+                mail.credentials()
