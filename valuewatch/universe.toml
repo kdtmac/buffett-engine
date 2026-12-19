@@ -1,0 +1,43 @@
+# Percent of total investable assets. Tune only after reviewing RESEARCH.md.
+version = "1.0"
+drawdowns = [20, 30, 40]
+pe_ranks = [20, 10, 5]
+yield_ranks = [80, 90, 97]
+stock = [0.5, 1.5, 3.0]
+index = [1.5, 3.0, 6.0]
+bond = [1.0, 2.0, 3.0]
+total_cap = 25
+group_cap = 8
+max_names = 7
+# symbol, label, tradable instrument, model, provider, risk group, currency, CIK or tenor
+universe = [
+  ["000300.SS", "沪深300", "510300", "index", "cn", "中国宽基", "点", ""],
+  ["000510.SS", "中证A500", "159338", "index", "cn", "中国宽基", "点", ""],
+  ["^HSI", "恒生指数", "2800.HK", "index", "world", "港股", "点", ""],
+  ["HSTECH.HK", "恒生科技（以ETF计回撤）", "3033.HK", "index", "world", "中国互联网", "HKD", ""],
+  ["0700.HK", "腾讯控股", "0700.HK", "stock", "cn", "中国互联网", "HKD", ""],
+  ["9988.HK", "阿里巴巴", "9988.HK", "stock", "cn", "中国互联网", "HKD", ""],
+  ["1810.HK", "小米集团", "1810.HK", "stock", "cn", "中国互联网", "HKD", ""],
+  ["9992.HK", "泡泡玛特", "9992.HK", "stock", "cn", "消费", "HKD", ""],
+  ["600519.SS", "贵州茅台", "600519.SH", "stock", "cn", "消费", "CNY", ""],
+  ["000858.SZ", "五粮液", "000858.SZ", "stock", "cn", "消费", "CNY", ""],
+  ["300750.SZ", "宁德时代", "300750.SZ", "stock", "cn", "制造", "CNY", ""],
+  ["^NDX", "纳斯达克100", "QQQ", "index", "world", "美股科技", "点", ""],
+  ["^GSPC", "标普500", "VOO", "index", "world", "美股宽基", "点", ""],
+  ["^RUT", "罗素2000", "IWM", "index", "world", "美股宽基", "点", ""],
+  ["NVDA", "英伟达", "NVDA", "stock", "sec", "美股科技", "USD", "1045810"],
+  ["MSFT", "微软", "MSFT", "stock", "sec", "美股科技", "USD", "789019"],
+  ["AAPL", "苹果", "AAPL", "stock", "sec", "美股科技", "USD", "320193"],
+  ["GOOGL", "Alphabet A", "GOOGL", "stock", "sec", "美股科技", "USD", "1652044"],
+  ["AMZN", "亚马逊", "AMZN", "stock", "sec", "美股科技", "USD", "1018724"],
+  ["META", "Meta", "META", "stock", "sec", "美股科技", "USD", "1326801"],
+  ["COST", "好市多", "COST", "stock", "sec", "消费", "USD", "909832"],
+  ["VT", "全球股票", "VT", "index", "world", "全球", "USD", ""],
+  ["EWJ", "日本股票", "EWJ", "index", "world", "日本", "USD", ""],
+  ["VGK", "欧洲股票", "VGK", "index", "world", "欧洲", "USD", ""],
+  ["INDA", "印度股票", "INDA", "index", "world", "印度", "USD", ""],
+  ["EWZ", "巴西股票", "EWZ", "index", "world", "巴西", "USD", ""],
+  ["IEF", "7–10年美债", "IEF", "bond", "rates", "美债", "USD", "10"],
+  ["TLT", "20年以上美债", "TLT", "bond", "rates", "美债", "USD", "20"],
+  ["GLD", "黄金", "GLD", "watch", "price", "黄金", "USD", ""],
+]

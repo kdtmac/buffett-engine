@@ -1,0 +1,88 @@
+"""python -m valuewatch previews the report. Sending always requires --deliver."""
+import argparse
+import json
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from . import china, data, mail, strategy
+
+
+def build(previous):
+    now = datetime.now(data.SH)
+    today = now.date()
+    cfg, assets = data.settings()
+    rows, snapshot = strategy.scan(data.collect(assets, today), today, cfg, previous)
+    try:
+        fund = china.etf_holdings("513050")
+    except ValueError:
+        fund = ("", {})
+    bundle = dict(rows=rows, cfg=cfg, date=today.isoformat(), time=now.strftime("%Y-%m-%d %H:%M"), fund=fund)
+    return bundle, snapshot
+
+
+def write_json(file, obj):
+    file.write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--prepare", type=Path, help="Write public market data, no portfolio or recipient")
+    action.add_argument("--deliver", type=Path, help="Deliver one prepared report to the configured QQ address")
+    parser.add_argument("--html", type=Path, help="Save local preview without private weights")
+    args = parser.parse_args()
+    if args.deliver:
+        try:
+            path = args.deliver
+            if (path/"skip").exists() or (path/"sent").exists():
+                print("今日已处理，跳过重复邮件")
+                return 0
+            file = path/"report.json"
+            if not file.exists():
+                mail.send(("全球低估日报 | 数据采集失败", "今日未生成完整报告，请查看 GitHub Actions，暂停新增。",
+                           "<p>今日未生成完整报告，请查看 GitHub Actions，暂停新增。</p>"))
+                return 1
+            bundle = json.loads(file.read_text())
+            if bundle["date"] != datetime.now(data.SH).date().isoformat():
+                raise ValueError("stale report")
+            mail.send(mail.render(bundle, os.environ.get("VALUEWATCH_PORTFOLIO","")))
+            (path/"sent").touch()
+            print("QQ 邮件已获 SMTP 服务器接收")
+            return 0
+        except Exception as exc:
+            print(f"::error::QQ 邮件未确认发送，请核对 SMTP 配置及单个 QQ 收件人（{type(exc).__name__}）")
+            return 1
+    previous = {}
+    if args.prepare:
+        path = args.prepare
+        path.mkdir(parents=True, exist_ok=True)
+        file = path/"previous.json"
+        if file.exists():
+            previous = json.loads(file.read_text())
+            if previous.get("date") == datetime.now(data.SH).date().isoformat():
+                (path/"skip").touch()
+                print("今日已有发送记录")
+                return 0
+    bundle, snapshot = build(previous)
+    if args.prepare:
+        write_json(path/"public.json", snapshot)
+        write_json(path/"report.json", bundle)
+        rows = bundle["rows"]
+        unavailable = [r["symbol"] for r in rows if r["status"]=="missing"]
+        print(f'覆盖 {len(rows)} 项，候选 {sum(r["target"]>0 for r in rows)} 项')
+        if unavailable:
+            print("::warning::数据不足 " + ", ".join(unavailable))
+        if len(unavailable) >= len(rows)/2:
+            print("::warning::多数数据源不可用，请核查行情和估值接口")
+        return 0
+    _, plain, html = mail.render(bundle)
+    if args.html:
+        args.html.write_text(html, encoding="utf-8")
+    print(plain)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
