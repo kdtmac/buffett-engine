@@ -1,0 +1,334 @@
+{
+  "start": "2019-01-01",
+  "end": "2026-12-18",
+  "split": "2023-01-01",
+  "world_lag": 7,
+  "coverage": {
+    "000300.SS": {
+      "first": "2019-12-02",
+      "last": "2026-12-17",
+      "sessions": 1709,
+      "sessions3": 1674,
+      "sessions5": 1170
+    },
+    "000510.SS": {
+      "first": null,
+      "last": null,
+      "sessions": 0,
+      "sessions3": 0,
+      "sessions5": 0
+    },
+    "^HSI": {
+      "first": "2019-01-04",
+      "last": "2026-12-11",
+      "sessions": 423,
+      "sessions3": 369,
+      "sessions5": 261
+    },
+    "HSTECH.HK": {
+      "first": "2023-07-14",
+      "last": "2026-12-11",
+      "sessions": 184,
+      "sessions3": 174,
+      "sessions5": 66
+    },
+    "^NDX": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "^GSPC": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "^RUT": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "VT": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "EWJ": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "VGK": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "INDA": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 1959,
+      "sessions3": 1715,
+      "sessions5": 1211
+    },
+    "EWZ": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    }
+  },
+  "stats": {
+    "base": {
+      "126": {
+        "early": {
+          "count": 14,
+          "median": 0.09346542263138335,
+          "positive": 10,
+          "worst_mdd": -0.2845361023403299
+        },
+        "later": {
+          "count": 6,
+          "median": -0.04689959536260363,
+          "positive": 2,
+          "worst_mdd": -0.281004171986028
+        },
+        "cross": {
+          "count": 3,
+          "median": 0.009920415160572293,
+          "positive": 2,
+          "worst_mdd": -0.2590202371423498
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 23,
+          "median": 0.034020610245372174,
+          "positive": 14,
+          "worst_mdd": -0.2845361023403299
+        }
+      },
+      "252": {
+        "early": {
+          "count": 9,
+          "median": 0.3171703372010004,
+          "positive": 8,
+          "worst_mdd": -0.3527328029501354
+        },
+        "later": {
+          "count": 5,
+          "median": 0.20404902582129147,
+          "positive": 5,
+          "worst_mdd": -0.281004171986028
+        },
+        "cross": {
+          "count": 8,
+          "median": 0.01511486823340058,
+          "positive": 5,
+          "worst_mdd": -0.28667713376559
+        },
+        "pending": {
+          "count": 2
+        },
+        "all_complete": {
+          "count": 22,
+          "median": 0.1720363836622537,
+          "positive": 18,
+          "worst_mdd": -0.3527328029501354
+        }
+      }
+    },
+    "long": {
+      "126": {
+        "early": {
+          "count": 10,
+          "median": 0.07295511861779669,
+          "positive": 7,
+          "worst_mdd": -0.2845361023403299
+        },
+        "later": {
+          "count": 9,
+          "median": 0.09796987824440917,
+          "positive": 5,
+          "worst_mdd": -0.281004171986028
+        },
+        "cross": {
+          "count": 3,
+          "median": 0.11657275806682077,
+          "positive": 3,
+          "worst_mdd": -0.24007210658094835
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 22,
+          "median": 0.09614493551773129,
+          "positive": 15,
+          "worst_mdd": -0.2845361023403299
+        }
+      },
+      "252": {
+        "early": {
+          "count": 7,
+          "median": 0.45623281681655636,
+          "positive": 7,
+          "worst_mdd": -0.36796947005708047
+        },
+        "later": {
+          "count": 8,
+          "median": 0.2685506191288243,
+          "positive": 6,
+          "worst_mdd": -0.281004171986028
+        },
+        "cross": {
+          "count": 6,
+          "median": 0.023647757576473027,
+          "positive": 3,
+          "worst_mdd": -0.29283316445573715
+        },
+        "pending": {
+          "count": 2
+        },
+        "all_complete": {
+          "count": 21,
+          "median": 0.20422817526560366,
+          "positive": 16,
+          "worst_mdd": -0.36796947005708047
+        }
+      }
+    },
+    "deep": {
+      "126": {
+        "early": {
+          "count": 10,
+          "median": 0.06331573135854274,
+          "positive": 6,
+          "worst_mdd": -0.3416087075108247
+        },
+        "later": {
+          "count": 3,
+          "median": 0.07623117358020082,
+          "positive": 2,
+          "worst_mdd": -0.31517855688853536
+        },
+        "cross": {
+          "count": 3,
+          "median": 0.09773076623860888,
+          "positive": 2,
+          "worst_mdd": -0.2542072327878815
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 16,
+          "median": 0.08442101302595706,
+          "positive": 10,
+          "worst_mdd": -0.3416087075108247
+        }
+      },
+      "252": {
+        "early": {
+          "count": 7,
+          "median": 0.20460619935949675,
+          "positive": 6,
+          "worst_mdd": -0.345332630625921
+        },
+        "later": {
+          "count": 3,
+          "median": 0.19109405990548423,
+          "positive": 2,
+          "worst_mdd": -0.34374999002154394
+        },
+        "cross": {
+          "count": 6,
+          "median": -0.012807171832682873,
+          "positive": 3,
+          "worst_mdd": -0.2542072327878815
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 16,
+          "median": 0.14012582120558226,
+          "positive": 11,
+          "worst_mdd": -0.345332630625921
+        }
+      }
+    },
+    "union": {
+      "126": {
+        "early": {
+          "count": 15,
+          "median": 0.0760732016664003,
+          "positive": 9,
+          "worst_mdd": -0.324352891935452
+        },
+        "later": {
+          "count": 10,
+          "median": 0.0631997604401684,
+          "positive": 6,
+          "worst_mdd": -0.31517855688853536
+        },
+        "cross": {
+          "count": 2,
+          "median": 0.02633758745721615,
+          "positive": 2,
+          "worst_mdd": -0.24007210658094835
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 27,
+          "median": 0.050168347300135974,
+          "positive": 17,
+          "worst_mdd": -0.324352891935452
+        }
+      },
+      "252": {
+        "early": {
+          "count": 9,
+          "median": 0.3171703372010004,
+          "positive": 9,
+          "worst_mdd": -0.36796947005708047
+        },
+        "later": {
+          "count": 10,
+          "median": 0.07702850373895787,
+          "positive": 5,
+          "worst_mdd": -0.4256499302883906
+        },
+        "cross": {
+          "count": 8,
+          "median": -0.022883091200859962,
+          "positive": 4,
+          "worst_mdd": -0.3328050760259279
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 27,
+          "median": 0.13539520558104612,
+          "positive": 18,
+          "worst_mdd": -0.4256499302883906
+        }
+      }
+    }
+  }
+}

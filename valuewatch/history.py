@@ -68,6 +68,16 @@ def public(data):
         if type(stage) is not int or not 0 <= stage <= 3:
             raise ValueError("Invalid stage")
         row = {"symbol": symbol, "asof": asof, "stage": stage}
+        if "early" in item:
+            bits = item["early"]
+            if type(bits) is not int or not 0 <= bits <= 7:
+                raise ValueError("Invalid early warning flags")
+            row["early"] = bits
+            for key in ("dd3", "dd5"):
+                value = item.get(key)
+                if value is not None and (type(value) not in (int, float) or not 0 <= value <= 100):
+                    raise ValueError("Invalid long-term drawdown")
+                row[key] = value
         for key in ("close", "dd", "pe", "percentile", "yield_pct", "target", "peak"):
             val = item[key]
             if val is not None and (type(val) not in (float, int) or not math.isfinite(val)):
@@ -78,7 +88,13 @@ def public(data):
         if row["target"] is None or any((row[k] or 0) > 100 for k in ("target", "dd", "percentile")):
             raise ValueError("Expected percentage points")
         rows.append(row)
-    return {"date": day.isoformat(), "version": version, "rows": rows}
+    result = {"date": day.isoformat(), "version": version, "rows": rows}
+    if "policy_feed" in data:
+        stamp = _day(data["policy_date"])
+        if data["policy_feed"] not in ("rrr", "equity", "lpr", "backup") or not 1 <= (day-stamp).days <= 30:
+            raise ValueError("Invalid policy observation")
+        result.update(policy_feed=data["policy_feed"], policy_date=stamp.isoformat())
+    return result
 
 
 def _path(day, pending=False):

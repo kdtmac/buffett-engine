@@ -1,5 +1,5 @@
 # Percent of total investable assets. Tune only after reviewing RESEARCH.md.
-version = "1.1"
+version = "1.2"
 # Trend is displayed. True would impose the experimental weak-momentum cap.
 momentum_guard = false
 drawdowns = [20, 30, 40]
@@ -43,3 +43,11 @@ universe = [
   ["TLT", "20年以上美债", "TLT", "bond", "rates", "美债", "USD", "20"],
   ["GLD", "黄金", "GLD", "watch", "price", "黄金", "USD", ""],
 ]
+
+# off: disabled / watch: report without budget / pilot: capped experimental position.
+# For research comparisons see EARLY.md. Keep the version in sync when changing modes.
+[early]
+long = "watch"
+deep = "watch"
+policy = "watch"
+cap = 0.5

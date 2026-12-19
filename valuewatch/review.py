@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from .history import public
+from . import early
 
 HORIZONS = (21, 63, 252)
 
@@ -31,7 +32,7 @@ def snapshots(root):
             raise ValueError(f"快照内容或日期异常 {path.name}") from exc
 
 
-def events(records):
+def events(records, bit=0):
     """One latch per symbol, independent of quote gaps and version changes."""
     series = defaultdict(list)
     for record in records:
@@ -65,13 +66,16 @@ def events(records):
                     quotes = []
             latest, previous = when, day
             quotes.append((when, close))
-            if row["target"] > 0 and row["stage"] > 0:
+            if bit and "early" not in row:
+                continue
+            active = row["early"] & bit if bit else row["target"] > 0 and row["stage"] > 0
+            if active:
                 if armed:
                     # Retain the price segment by reference. New versions can supply
                     # prices but never get credit for an older version's event.
                     signals.append((version, day, quotes, len(quotes)))
                 armed = False
-            elif row["target"] == 0 and row["percentile"] is not None:
+            elif (bit or row["target"] == 0) and row["percentile"] is not None:
                 armed = True
         # An interrupted window cannot mature even if more files arrive.
         for version, day, path, start in signals:
@@ -99,9 +103,13 @@ def stats(group, horizon):
             statistics.median(gains) if gains else None, min(drawdowns, default=None))
 
 
-def report(groups):
-    print("# 日报信号的跟踪结果\n")
-    print("按首个有效正目标归因，换版本不重复计数。有效分位且目标归零后才重启。")
+def report(groups, label=""):
+    if label:
+        print(f"\n## 指数观察 · {label}\n")
+        print("仅跟踪首次触发，同一段连续提醒只记一次。可能与其他提醒或正式候选重合，不能相加。")
+    else:
+        print("# 日报信号的跟踪结果\n")
+        print("按首个有效正目标归因，换版本不重复计数。有效分位且目标归零后才重启。")
     print("同一行情日只取首次记录，从下一有效收盘起算，最大回撤按期间峰谷计算。")
     print("缺档、异常或过期行情可能中断观察。未复权价格不含分红、汇率和成本。"
           "样本可能稀少或重叠，结果不代表组合收益。\n")
@@ -122,7 +130,12 @@ def main():
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
     try:
-        report(events(snapshots(args.directory)))
+        records = list(snapshots(args.directory))
+        report(events(records))
+        for key, bit in early.BITS.items():
+            groups = events(records, bit)
+            if groups:
+                report(groups, early.LABELS[key])
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 

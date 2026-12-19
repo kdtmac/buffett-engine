@@ -9,7 +9,7 @@ from datetime import date
 from email.message import EmailMessage
 from html import escape
 
-from . import domestic, overlap
+from . import domestic, early, overlap, strategy
 
 
 def exposure(raw, fund, rows, today, cfg, room=None, tech=None):
@@ -92,6 +92,10 @@ def describe(r):
     parts = []
     if r["asof"]:
         parts.append(f'{r["asof"]} 收 {r["close"]:,.2f} {r["currency"]}，年高 {r["peak"]:,.2f}，回撤 {r["dd"]:.1f}%')
+    if "early" in r:
+        parts.append(early.distances(r) or "3 年、5 年行情不足")
+        if r.get("dd3") is not None and r.get("dd5") is None:
+            parts.append("5 年行情不足")
     if r["pe"] is not None:
         parts.append(f'PE {r["pe"]:.2f} 倍')
     if r["yield_pct"] is not None:
@@ -117,8 +121,9 @@ def brief(rows, room, day, cfg, reasons=None):
         focus = next((r for r in held if r["symbol"] == overlap.TECH), held[0])
         name = "恒生科技" if focus["symbol"] == overlap.TECH else focus["name"]
         why = (reasons or {}).get(focus["symbol"], "缺少最新持仓比例，先避免买到更多相同公司的股票")
+        signal = "触发试探条件" if "probe_cap" in focus else "跌幅和估值达标"
         return (f"境内暂不新增 · {name}新增 0%",
-                f"{name}跌幅和估值达标。{why.rstrip('。')}。",
+                f"{name}{signal}。{why.rstrip('。')}。",
                 "中概互联、恒生科技和直接持有的股票共用额度。已有持仓无需因此卖出。")
     unavailable = sum(r["status"]=="missing" for r in rows)
     if not candidates:
@@ -150,7 +155,7 @@ def brief(rows, room, day, cfg, reasons=None):
         risk = "利率再升，债券仍会跌。人民币升值也会拖累回报。"
     else:
         fact = f'回撤 {r["dd"]:.1f}%，PE 在近{r["years"]:g}年第{r["percentile"]:.1f}分位'
-        risk = "先看最近一期财报，估值低也可能继续跌。"
+        risk = "指数估值低也可能继续跌。" if r["kind"]=="index" else "先看最近一期财报，估值低也可能继续跌。"
         if r.get("momentum") and max(r["momentum"]) < 0:
             risk = "中长期动量都为负，低估仍可能继续下跌。"
     if local and r["group"]==overlap.GROUP:
@@ -160,6 +165,8 @@ def brief(rows, room, day, cfg, reasons=None):
     if local and route.channel in ("券商 → 港股通", "券商 → 创业板"):
         risk = "先查交易权限和可买名单，不能买就跳过。" + risk
     first = min(r["target"],cfg[r["kind"]][0])
+    if "probe_cap" in r:
+        fact = "试探条件为" + early.explain(r) + "，" + fact
     size = (f'最多补 {min(first,room[r["symbol"]]):g} 个百分点'
             if r["symbol"] in room else f'空仓首笔 ≤{first:g}%')
     prefix = "境内核实后，" if local else "仅原标的，"
@@ -169,8 +176,7 @@ def brief(rows, room, day, cfg, reasons=None):
 def render(bundle, raw=""):
     rows = bundle["rows"]
     cfg, day, fund = bundle["cfg"], bundle["date"], bundle["fund"]
-    rows = sorted(rows, key=lambda r: (not r["target"], -r["stage"], r["kind"]=="stock",
-                                        -float(r["dd"] or 0), r["symbol"]))
+    rows = sorted(rows, key=lambda r: (not r["target"], strategy.priority(r)))
     room = {}
     today = date.fromisoformat(day)
     tech = bundle.get("tech")
@@ -193,16 +199,43 @@ def render(bundle, raw=""):
     skipped = [r["trade"] for r in choices if not domestic.route(r).usable]
     if skipped:
         line("暂无合适境内替代 · " + "、".join(skipped) + "，境内新增 0%。", "color:#ecfffb;font-size:14px")
+    alerts = sorted((r for r in rows if r.get("early")), key=lambda r: not r.get("fresh"))
+    if alerts:
+        line("指数观察 · " + "、".join(r["name"].split("（")[0] for r in alerts) +
+             "。观察本身不追加仓位。", "color:#ffdc9c;font-size:14px")
     html.append("</div>")
     line(f'全球低估日报　{bundle["time"]} 北京时间 · v{cfg["version"]}', small)
     line(f'扫描 {len(rows)} 项 · 模型候选 {len(choices)} 项 · 数据不足 {missing} 项', small)
+    if alerts:
+        line("哪些指数值得提前看", heading)
+        for r in alerts:
+            path = domestic.route(r)
+            code = path.product.split()[0] if path.usable else r["trade"]
+            state = "新增信号" if r.get("fresh") else "延续" if "fresh" in r else "观察"
+            action = "只观察，新增 0%"
+            if r["target"] and room.get(r["symbol"], r["target"]) > 0:
+                action = "按下方候选上限，不叠加" if path.usable else "无合适替代，境内新增 0%"
+            labels = early.explain(r)
+            if r.get("fresh") and r["fresh"] != r["early"]:
+                labels = early.explain({"early":r["fresh"]}) + "，延续 " + early.explain({"early":r["early"] ^ r["fresh"]})
+            line(f'{state} · {r["name"]} {code} · {labels} · {action}', "font-weight:bold")
+            detail = early.distances(r)
+            line(f'距一年高点跌 {r["dd"]:.1f}%' + ("，" + detail if detail else "") +
+                 f'。市盈率处在近{r["years"]:g}年最低的 {r["percentile"]:.1f}% 左右。', small)
+    event = bundle.get("policy")
+    if event:
+        line(f'政策复核 · {event["published"]} {event["title"]}。仅在行情和估值均已更新且估值仍低时标记。', small)
+        text.append("政策出处 " + event["source"])
+        html.append(f'<a href="{escape(event["source"], quote=True)}" style="font-size:13px;color:#0d5c53">政策出处</a>')
+    if bundle.get("policy_warning"):
+        line("政策资料不全 · " + bundle["policy_warning"] + "。只采用已核实的记录。", small)
     line("仓位占全部可投资资产。原标的与替代品共用一个上限，已买过的勿按日重复买。新增 0% 不要求卖出。")
     line(f"境内渠道核对日 {domestic.REVIEWED}。仅原证券和同指数产品沿用上限，中低匹配仅供比较。"
          "未实时核验权限、限购、停牌与溢价，无法确认或最小一手超预算就跳过。", small)
     line(disclaimer, small)
     if any(r["group"] == overlap.GROUP for r in rows):
         line(overlap.explain(fund, tech, today), small)
-    states = [("candidate","原策略候选"), ("blocked","基本面或现金流待复核"), ("budget","预算限制"),
+    states = [("candidate","模型候选"), ("blocked","基本面或现金流待复核"), ("budget","预算限制"),
               ("wait","等待条件"), ("watch","观察资产"), ("missing","数据不足")]
     for status, title in states:
         batch = [r for r in rows if r["status"] == status]
@@ -213,6 +246,8 @@ def render(bundle, raw=""):
             text.append("")
             html.append('<div style="background:#fff;border-radius:8px;margin:10px 0;padding:10px 15px">')
             action = f'原标的第{r["stage"]}档 ≤{r["target"]:g}%' if r["target"] else "暂不新增"
+            if "probe_cap" in r and r["target"]:
+                action = f'试探累计 ≤{r["target"]:g}%'
             if r["target"] and room.get(r["symbol"]) == 0:
                 action = "通过筛选，但本次新增 0%"
             line(f'{r["name"]}　{r["trade"]}　{action} {r["change"]}', "font-weight:bold")
@@ -237,6 +272,10 @@ def render(bundle, raw=""):
                 html.append(f'<a href="{escape(route.url, quote=True)}" style="font-size:12px;color:#0d5c53">境内渠道资料</a>')
             html.append("</div>")
     line("怎样使用这份提醒", heading)
+    if early.mask(cfg, ("watch", "pilot")):
+        line("指数观察看三种情况。第一，距三年高点跌至少 30% 或距五年高点跌至少 40%，同时估值在历史最低的 20%。"
+             "第二，估值单独进入最低的 5%。第三，内地宽松政策公布后 30 天内，相关指数估值仍在最低的 20%。"
+             "同一指数只算一次，连续出现也不重复加仓。", small)
     line("回撤 30% 指从近一年高点跌了 30%。市盈率（PE）分位 5% 指过去约 5% 的样本估值比现在低或相同。"
          "这些数字不能预测是否见底。债券看收益率分位，收益率越高，分位越高。", small)
     line(f'同组最多 {cfg["group_cap"]}% · 整体机动仓最多 {cfg["total_cap"]}% · 同时最多 {cfg["max_names"]} 个标的。'
@@ -246,6 +285,9 @@ def render(bundle, raw=""):
     url = "https://github.com/kdtmac/buffett-engine/blob/main/valuewatch/BACKTEST.md"
     text.append("近三年日线回测及局限 " + url)
     html.append(f'<a href="{url}" style="color:#0d5c53">查看近三年回测、交易和对照组</a>')
+    url = url.replace("BACKTEST.md", "EARLY.md")
+    text.append("指数观察的历史验证 " + url)
+    html.append(f'<br><a href="{url}" style="color:#0d5c53">指数观察的历史验证</a>')
     html.append("</div></body></html>")
     return subject, "\n".join(text), "".join(html)
 

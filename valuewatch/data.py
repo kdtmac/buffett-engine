@@ -34,6 +34,11 @@ def settings():
             raise ValueError(k)
     if not 0 < cfg["group_cap"] <= cfg["total_cap"] <= 100 or cfg["max_names"] < 1:
         raise ValueError("风险预算")
+    e = cfg.get("early")
+    if e is not None and (set(e) != {"long","deep","policy","cap"}
+            or any(e[k] not in ("off","watch","pilot") for k in ("long","deep","policy"))
+            or type(e["cap"]) not in (int,float) or not 0 < e["cap"] <= min(.5,cfg["index"][0])):
+        raise ValueError("指数预警设置有误")
     return cfg, assets
 
 

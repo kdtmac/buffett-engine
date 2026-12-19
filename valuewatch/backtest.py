@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import data, history_feeds, strategy
+from . import data, early, history_feeds, policy, strategy
 
 DAY = timedelta(days=1)
 FEE = 0.001
@@ -74,9 +74,10 @@ def world_multiple(symbol, levels, prices, day, lag=0):
     return dict(pe=pe,pe_asof=stamp,pe_percentile=rank,pe_years=years)
 
 
-def signals(inputs, start, end, cfg, publication_lag=0):
+def signals(inputs, start, end, cfg, publication_lag=0, *, warnings=False):
     """Run the same price, quality, multiple and yield tests as the daily report."""
     candidates, audit = defaultdict(list), {}
+    calendar_events = policy.history() if warnings else []
     for symbol, item in inputs.items():
         asset = item["asset"]
         prices = Series(item["prices"])
@@ -88,7 +89,7 @@ def signals(inputs, start, end, cfg, publication_lag=0):
             if not start <= day < end:
                 continue
             now = date.fromisoformat(day)
-            payload = dict(prices=prices.window(day,274))
+            payload = dict(prices=prices.window(day,1260 if warnings and asset["kind"]=="index" else 274))
             if asset["kind"]=="bond":
                 payload["rates"] = rates.window(day, since=(now-timedelta(days=1827)).isoformat())
             elif asset["provider"]=="world":
@@ -98,8 +99,10 @@ def signals(inputs, start, end, cfg, publication_lag=0):
                 payload.update(reports.last(day) or {})
             # A signal at the next Beijing morning only sees the prior local close.
             r = strategy.assess(asset, payload, now+DAY, {**cfg, "momentum_guard":False})
+            if warnings and asset["kind"] == "index":
+                early.measure(r, payload["prices"], policy.recent(calendar_events, now + DAY))
             counts[r["status"]] += 1
-            if r["stage"]:
+            if r["stage"] or r.get("early"):
                 candidates[day].append(r)
         audit[symbol] = dict(counts)
     return dict(candidates),audit
@@ -190,9 +193,11 @@ def simulate(prices, signals_by_day, cfg, start, end, *, guard=False, cooldown=2
             taken[groups[s]] += v
         for _,v,_,group in orders.values():
             taken[group] += v
-        for r in sorted(rows, key=lambda r:(-r["stage"],r["kind"]=="stock",-r["dd"],r["symbol"])):
+        for r in sorted(rows, key=strategy.priority):
             s,g = r["symbol"],r["group"]
             if s in closed or s in orders or r["stage"] <= levels[s] or not r["target"]:
+                continue
+            if "probe_cap" in r and s in units:
                 continue
             if s in fills and sessions[s]-fills[s] < cooldown:
                 continue
@@ -200,8 +205,9 @@ def simulate(prices, signals_by_day, cfg, start, end, *, guard=False, cooldown=2
                 continue
             if holding and s in opened and sessions[s]-opened[s] >= holding-cooldown:
                 continue
-            tier = levels[s]+1
-            target = min(r["target"],cfg[r["kind"]][tier-1])
+            # A probe occupies a slot, but does not use up the regular first tier.
+            tier = 0 if "probe_cap" in r else levels[s]+1
+            target = min(r["target"],cfg[r["kind"]][max(0,tier-1)])
             amount = min(nav*target/100-values.get(s,0), nav*cfg["group_cap"]/100-taken[g],
                          nav*cfg["total_cap"]/100-sum(values.values())-reserved,
                          cash/(1+fee)-reserved)

@@ -1,0 +1,334 @@
+{
+  "start": "2019-01-01",
+  "end": "2026-12-18",
+  "split": "2023-01-01",
+  "world_lag": 0,
+  "coverage": {
+    "000300.SS": {
+      "first": "2019-12-02",
+      "last": "2026-12-17",
+      "sessions": 1709,
+      "sessions3": 1674,
+      "sessions5": 1170
+    },
+    "000510.SS": {
+      "first": null,
+      "last": null,
+      "sessions": 0,
+      "sessions3": 0,
+      "sessions5": 0
+    },
+    "^HSI": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 1960,
+      "sessions3": 1705,
+      "sessions5": 1201
+    },
+    "HSTECH.HK": {
+      "first": "2023-07-14",
+      "last": "2026-12-17",
+      "sessions": 843,
+      "sessions3": 796,
+      "sessions5": 292
+    },
+    "^NDX": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "^GSPC": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "^RUT": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "VT": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "EWJ": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "VGK": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    },
+    "INDA": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 1960,
+      "sessions3": 1716,
+      "sessions5": 1212
+    },
+    "EWZ": {
+      "first": "2019-01-02",
+      "last": "2026-12-17",
+      "sessions": 2002,
+      "sessions3": 1758,
+      "sessions5": 1254
+    }
+  },
+  "stats": {
+    "base": {
+      "126": {
+        "early": {
+          "count": 14,
+          "median": 0.0843420270690568,
+          "positive": 10,
+          "worst_mdd": -0.2845361023403299
+        },
+        "later": {
+          "count": 6,
+          "median": -0.05500870250196516,
+          "positive": 2,
+          "worst_mdd": -0.281004171986028
+        },
+        "cross": {
+          "count": 3,
+          "median": 0.004900768604197747,
+          "positive": 2,
+          "worst_mdd": -0.2590202371423498
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 23,
+          "median": 0.034020610245372174,
+          "positive": 14,
+          "worst_mdd": -0.2845361023403299
+        }
+      },
+      "252": {
+        "early": {
+          "count": 9,
+          "median": 0.24799564930212448,
+          "positive": 8,
+          "worst_mdd": -0.3527328029501354
+        },
+        "later": {
+          "count": 5,
+          "median": 0.17757028923703055,
+          "positive": 5,
+          "worst_mdd": -0.281004171986028
+        },
+        "cross": {
+          "count": 8,
+          "median": 0.01511486823340058,
+          "positive": 5,
+          "worst_mdd": -0.28667713376559
+        },
+        "pending": {
+          "count": 2
+        },
+        "all_complete": {
+          "count": 22,
+          "median": 0.15646082896298685,
+          "positive": 18,
+          "worst_mdd": -0.3527328029501354
+        }
+      }
+    },
+    "long": {
+      "126": {
+        "early": {
+          "count": 10,
+          "median": 0.04894530318898738,
+          "positive": 7,
+          "worst_mdd": -0.2845361023403299
+        },
+        "later": {
+          "count": 9,
+          "median": 0.08316084008163793,
+          "positive": 5,
+          "worst_mdd": -0.281004171986028
+        },
+        "cross": {
+          "count": 3,
+          "median": 0.11657275806682077,
+          "positive": 3,
+          "worst_mdd": -0.24146111473356657
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 22,
+          "median": 0.06737554226308895,
+          "positive": 15,
+          "worst_mdd": -0.2845361023403299
+        }
+      },
+      "252": {
+        "early": {
+          "count": 7,
+          "median": 0.45623281681655636,
+          "positive": 7,
+          "worst_mdd": -0.36796947005708047
+        },
+        "later": {
+          "count": 8,
+          "median": 0.24909313790303378,
+          "positive": 6,
+          "worst_mdd": -0.281004171986028
+        },
+        "cross": {
+          "count": 6,
+          "median": 0.023647757576473027,
+          "positive": 3,
+          "worst_mdd": -0.29283316445573715
+        },
+        "pending": {
+          "count": 2
+        },
+        "all_complete": {
+          "count": 21,
+          "median": 0.20007153033784641,
+          "positive": 16,
+          "worst_mdd": -0.36796947005708047
+        }
+      }
+    },
+    "deep": {
+      "126": {
+        "early": {
+          "count": 10,
+          "median": 0.07343505869118794,
+          "positive": 7,
+          "worst_mdd": -0.31976165717727545
+        },
+        "later": {
+          "count": 4,
+          "median": 0.049543184676642316,
+          "positive": 3,
+          "worst_mdd": -0.3361607222209627
+        },
+        "cross": {
+          "count": 3,
+          "median": 0.09773076623860888,
+          "positive": 2,
+          "worst_mdd": -0.2542072327878815
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 17,
+          "median": 0.07623117358020082,
+          "positive": 12,
+          "worst_mdd": -0.3361607222209627
+        }
+      },
+      "252": {
+        "early": {
+          "count": 7,
+          "median": 0.20460619935949675,
+          "positive": 6,
+          "worst_mdd": -0.34384307085033283
+        },
+        "later": {
+          "count": 4,
+          "median": 0.18620028660001298,
+          "positive": 3,
+          "worst_mdd": -0.34374999002154394
+        },
+        "cross": {
+          "count": 6,
+          "median": 0.006377809313604654,
+          "positive": 3,
+          "worst_mdd": -0.2542072327878815
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 17,
+          "median": 0.15703702855993207,
+          "positive": 12,
+          "worst_mdd": -0.34384307085033283
+        }
+      }
+    },
+    "union": {
+      "126": {
+        "early": {
+          "count": 15,
+          "median": 0.07206432154063314,
+          "positive": 9,
+          "worst_mdd": -0.3527328029501354
+        },
+        "later": {
+          "count": 11,
+          "median": 0.050168347300135974,
+          "positive": 7,
+          "worst_mdd": -0.3361607222209627
+        },
+        "cross": {
+          "count": 2,
+          "median": 0.04716967830364183,
+          "positive": 2,
+          "worst_mdd": -0.24146111473356657
+        },
+        "pending": {
+          "count": 1
+        },
+        "all_complete": {
+          "count": 28,
+          "median": 0.061116334420384555,
+          "positive": 18,
+          "worst_mdd": -0.3527328029501354
+        }
+      },
+      "252": {
+        "early": {
+          "count": 9,
+          "median": 0.24799564930212448,
+          "positive": 9,
+          "worst_mdd": -0.36796947005708047
+        },
+        "later": {
+          "count": 10,
+          "median": 0.18620028660001298,
+          "positive": 6,
+          "worst_mdd": -0.34374999002154394
+        },
+        "cross": {
+          "count": 8,
+          "median": -0.022883091200859962,
+          "positive": 4,
+          "worst_mdd": -0.3608299611261889
+        },
+        "pending": {
+          "count": 2
+        },
+        "all_complete": {
+          "count": 27,
+          "median": 0.16650247808747687,
+          "positive": 19,
+          "worst_mdd": -0.36796947005708047
+        }
+      }
+    }
+  }
+}

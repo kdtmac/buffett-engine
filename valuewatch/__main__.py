@@ -6,15 +6,30 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import china, data, mail, overlap, strategy
+from . import china, data, early, mail, overlap, policy, strategy
 
 
 def build(previous):
     now = datetime.now(data.SH)
     today = now.date()
     cfg, assets = data.settings()
-    rows, snapshot = strategy.scan(data.collect(assets, today), today, cfg, previous)
-    bundle = dict(rows=rows, cfg=cfg, date=today.isoformat(), time=now.strftime("%Y-%m-%d %H:%M"))
+    inputs = data.collect(assets, today)
+    event, warning = None, ""
+    if (early.mask(cfg, ("watch", "pilot")) & early.BITS["policy"]
+            and any(a["symbol"] in early.CHINA for a, _ in inputs)):
+        try:
+            notices, warning = policy.live(today)
+            cached = policy.carry(previous, today)
+            if cached:
+                notices.append(cached)
+            event = policy.recent(notices, today)
+        except Exception:
+            warning = "政策来源暂不可用，暂停政策判断"
+    rows, snapshot = strategy.scan(inputs, today, cfg, previous, event=event)
+    if event and event.get("feed"):
+        snapshot.update(policy_feed=event["feed"], policy_date=event["published"])
+    bundle = dict(rows=rows, cfg=cfg, date=today.isoformat(), time=now.strftime("%Y-%m-%d %H:%M"),
+                  policy=event, policy_warning=warning)
     for key, code in (("fund", "513050"), ("tech", "513180")):
         try:
             bundle[key] = china.etf_holdings(code)
@@ -76,12 +91,22 @@ def main():
         rows = bundle["rows"]
         unavailable = [r["symbol"] for r in rows if r["status"]=="missing"]
         print(f'覆盖 {len(rows)} 项，候选 {sum(r["target"]>0 for r in rows)} 项')
+        print("指数观察", ", ".join(r["symbol"] for r in rows if r.get("early")) or "无",
+              "三年/五年窗口", *(sum(r.get(k) is not None for r in rows) for k in ("dd3", "dd5")))
+        print("近期政策", (bundle.get("policy") or {}).get("published", "未匹配"))
+        if bundle.get("policy_warning"):
+            print("::warning::" + bundle["policy_warning"])
         print(overlap.explain(bundle["fund"], bundle["tech"], datetime.now(data.SH).date()))
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
                 print("## 全球低估日报 ·", bundle["time"], "北京时间", file=out)
                 intro = mail.render(bundle)[1].splitlines()[:3]
                 print("\n\n".join(intro), "\n", file=out)
+                if bundle.get("policy_warning"):
+                    print(bundle["policy_warning"], "\n", file=out)
+                for row in rows:
+                    if row.get("early"):
+                        print(f'- {row["name"]} · {early.explain(row)} {early.distances(row)}', file=out)
                 print("以下为公开模型的累计上限，未扣除实际持仓。没有信号时暂停新增。", file=out)
                 print("\n|工具|收盘日期|回撤|模型上限|原因|\n|---|---|---:|---:|---|", file=out)
                 for row in sorted(rows, key=lambda r: -r["target"]):

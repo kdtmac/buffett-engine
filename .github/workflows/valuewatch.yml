@@ -45,7 +45,7 @@ jobs:
         run: timeout 12m python3 -m valuewatch --prepare "$RUNNER_TEMP/watch"
       - name: Archive only public model signals
         id: archive
-        if: ${{ !cancelled() && !inputs.dry_run && steps.scan.outcome == 'success' }}
+        if: ${{ !cancelled() && !inputs.dry_run && github.event_name != 'push' && steps.scan.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -54,7 +54,7 @@ jobs:
           fi
       - name: Schedule monthly review
         id: period
-        if: ${{ !cancelled() && steps.archive.outcome == 'success' }}
+        if: ${{ !cancelled() && (steps.archive.outcome == 'success' || (github.event_name == 'push' && steps.scan.outcome == 'success')) }}
         run: |
           if [[ "$(TZ=Asia/Shanghai date +%d)" == 01 || "$GITHUB_EVENT_NAME" == push ]]; then
             echo "review=true" >> "$GITHUB_OUTPUT"

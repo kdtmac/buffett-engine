@@ -2,6 +2,7 @@
 import math
 from collections import defaultdict
 from datetime import date
+from . import early, policy
 from .history import public
 
 
@@ -157,15 +158,18 @@ def assess(asset, d, today, cfg):
     return apply_momentum(r, cfg.get("momentum_guard", False))
 
 
+def priority(r):
+    return ("probe_cap" in r, -r["stage"], r["kind"]=="stock", -float(r["dd"] or 0), r["symbol"])
+
+
 def allocate(rows, cfg, previous):
     """Allocate cumulative ceilings. Unused budget always stays unallocated."""
-    candidates = sorted((r for r in rows if r["stage"]), key=lambda r: (
-        -r["stage"], r["kind"]=="stock", -r["dd"], r["symbol"]))
+    candidates = sorted((r for r in rows if r["stage"]), key=priority)
     used, groups, count = 0, defaultdict(float), 0
     prior = {r["symbol"]: r for r in previous.get("rows", [])} if previous.get("version")==cfg["version"] else {}
     for r in candidates:
         group = r["group"]
-        desired = cfg[r["kind"]][r["stage"]-1]
+        desired = min(cfg[r["kind"]][r["stage"]-1], r.get("probe_cap", 100))
         remaining = min(cfg["total_cap"]-used, cfg["group_cap"]-groups[group])
         weight = min(desired, remaining) if count < cfg["max_names"] else 0
         if weight <= 0:
@@ -177,6 +181,8 @@ def allocate(rows, cfg, previous):
         count += 1
     for r in rows:
         old = prior.get(r["symbol"])
+        if r.get("early") and old and "early" in old:
+            r["fresh"] = r["early"] & ~old["early"]
         if old and old["target"] > 0 and not r["target"]:
             r["change"] = "暂停新增"
         elif not old or not r["target"]:
@@ -188,13 +194,21 @@ def allocate(rows, cfg, previous):
     return rows
 
 
-def scan(inputs, today, cfg, previous):
+def scan(inputs, today, cfg, previous, event=None):
     rows = []
+    event = policy.recent([event], today) if event else None
     for asset, d in inputs:
         try:
             result = assess(asset, d, today, cfg)
         except Exception as exc:
             result = assess(asset, {"warnings":["数据格式异常 " + type(exc).__name__]}, today, cfg)
+        if asset["kind"] == "index" and cfg.get("early"):
+            try:
+                early.measure(result, d.get("prices", []), event,
+                              early.mask(cfg, ("watch", "pilot")))
+                early.trial(result, early.mask(cfg, ("pilot",)), cfg["early"]["cap"])
+            except (ArithmeticError, KeyError, TypeError, ValueError, IndexError):
+                result["warnings"].append("长期窗口不可用，保留原筛选")
         rows.append(result)
     allocate(rows, cfg, previous)
     snapshot = public(dict(rows=rows, version=cfg["version"], date=today.isoformat()))
