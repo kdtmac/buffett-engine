@@ -9,6 +9,8 @@ from datetime import date
 from email.message import EmailMessage
 from html import escape
 
+from . import domestic
+
 
 def exposure(raw, fund, rows, today, cfg, room=None):
     if room is None:
@@ -48,7 +50,7 @@ def exposure(raw, fund, rows, today, cfg, room=None):
             groups[group] += gap
             budget -= gap
             room[s] = math.floor(gap*100)/100
-            targets[s] = f"已知敞口约{w:.2f}% · 最多补{math.floor(gap*100)/100:.2f}个百分点"
+            targets[s] = f"已知敞口约{w:.2f}% · 累计最多补{room[s]:.2f}个百分点"
         return targets, f"已计入 {p['asof']} 所填仓位，未填按零处理。仅自动穿透 513050 的已披露重仓股，其他基金重叠需手动核对。"
     except Exception:
         room.update((r["symbol"],0) for r in rows)
@@ -89,14 +91,21 @@ def brief(rows, room, day, cfg):
         reason = (f'{stopped["trade"]} 暂停新增，{stopped["reason"]}。' if stopped else
                   "没有通过全部条件的新增机会，保留机动资金。")
         return "今天不加仓", reason, "原有定投单独判断，信号消失不自动卖出。"
-    changes = [r for r in candidates if r["change"]=="上调"]
-    r = (changes or candidates)[0]
+    local = [r for r in candidates if domestic.size(r, room, cfg)]
+    pool = local or candidates
+    changes = [r for r in pool if r["change"]=="上调"]
+    r = (changes or pool)[0]
     status = "周末只复核" if day.weekday() >= 5 else "优先复核"
+    repeated = all(x["change"] in ("延续","下调") for x in pool)
     if changes:
         status += " · 上限上调"
-    elif all(x["change"] in ("延续","下调") for x in candidates):
+    elif repeated:
         status = "没有升档，勿重复加仓"
-    focus = f'{status} · {r["trade"]} {r["name"]}'
+    route = domestic.route(r)
+    focus = (f'{status} · {route.product}' if local else
+             f'境内新增 0% · {r["trade"]} 暂无合适替代')
+    if not local and repeated:
+        focus += " · 勿重复加仓"
     if r["kind"]=="bond":
         fact = f'{r["param"]}年期美债收益率 {r["yield_pct"]:.2f}%，近5年第{r["percentile"]:.0f}分位'
         risk = "利率再升，债券仍会跌。人民币升值也会拖累回报。"
@@ -105,12 +114,17 @@ def brief(rows, room, day, cfg):
         risk = "先核对基金重叠仓位和最近一期财报。"
         if r.get("momentum") and max(r["momentum"]) < 0:
             risk = "中长期动量都为负，低估仍可能继续下跌。"
-    if r["group"]=="中国互联网":
+    if local and r["group"]=="中国互联网":
         risk = "持有中概互联时，先合并腾讯等重叠仓位，未核清前暂缓。"
+    if local and route.grade == "高":
+        risk = "核对溢价和停复牌。" + risk
+    if local and route.channel in ("券商 → 港股通", "券商 → 创业板"):
+        risk = "先查交易权限和可买名单，不能买就跳过。" + risk
     first = min(r["target"],cfg[r["kind"]][0])
-    size = (f'核对后最多补 {min(first,room[r["symbol"]]):g} 个百分点'
+    size = (f'最多补 {min(first,room[r["symbol"]]):g} 个百分点'
             if r["symbol"] in room else f'空仓首笔 ≤{first:g}%')
-    return focus, f'{fact}。{size}，累计 ≤{r["target"]:g}%。', risk
+    prefix = "境内核实后，" if local else "仅原标的，"
+    return focus, f'{r["trade"]} {fact}。{prefix}{size}，累计 ≤{r["target"]:g}%。', risk
 
 
 def render(bundle, raw=""):
@@ -136,10 +150,15 @@ def render(bundle, raw=""):
     line("TL;DR ｜ " + headline, "font-size:20px;font-weight:bold")
     line(why, "color:#ecfffb;font-size:16px")
     line("留意 · "+risk,"color:#ffdc9c;font-size:14px")
+    skipped = [r["trade"] for r in choices if not domestic.route(r).usable]
+    if skipped:
+        line("暂无合适境内替代 · " + "、".join(skipped) + "，境内新增 0%。", "color:#ecfffb;font-size:14px")
     html.append("</div>")
     line(f'全球低估日报　{bundle["time"]} 北京时间 · v{cfg["version"]}', small)
     line(f'扫描 {len(rows)} 项 · 模型候选 {len(choices)} 项 · 数据不足 {missing} 项', small)
-    line("仓位均占全部可投资资产。当天显示的是累计上限，不能按日重复买入。信号消失只暂停新增，无自动卖出指令。")
+    line("仓位占全部可投资资产。原标的与替代品共用一个上限，已买过的勿按日重复买。新增 0% 不要求卖出。")
+    line(f"境内渠道核对日 {domestic.REVIEWED}。仅原证券和同指数产品沿用上限，中低匹配仅供比较。"
+         "未实时核验权限、限购、停牌与溢价，无法确认或最小一手超预算就跳过。", small)
     line(disclaimer, small)
     if any(r["group"] == "中国互联网" for r in choices):
         line("已有中概互联仓位时，先核对恒生科技、腾讯和阿里等重叠敞口。未核清前，这组暂不加仓。", small)
@@ -148,7 +167,7 @@ def render(bundle, raw=""):
              f'（{fund[0]} 披露，权重会变）。', small)
     else:
         line("513050 持仓数据未核实，持有时需先核对腾讯、阿里等重叠风险。", small)
-    states = [("candidate","可分批评估"), ("blocked","基本面或现金流待复核"), ("budget","预算限制"),
+    states = [("candidate","原策略候选"), ("blocked","基本面或现金流待复核"), ("budget","预算限制"),
               ("wait","等待条件"), ("watch","观察资产"), ("missing","数据不足")]
     for status, title in states:
         batch = [r for r in rows if r["status"] == status]
@@ -158,12 +177,15 @@ def render(bundle, raw=""):
         for r in batch:
             text.append("")
             html.append('<div style="background:#fff;border-radius:8px;margin:10px 0;padding:10px 15px">')
-            action = f'第{r["stage"]}档 ≤{r["target"]:g}%' if r["target"] else "暂不新增"
+            action = f'原标的第{r["stage"]}档 ≤{r["target"]:g}%' if r["target"] else "暂不新增"
             line(f'{r["name"]}　{r["trade"]}　{action} {r["change"]}', "font-weight:bold")
-            if r["target"] and r["stage"] > 1 and r["symbol"] not in room:
-                line(f'若从零建仓，首笔上限 {min(r["target"], cfg[r["kind"]][0]):g}%，复核后再分批。', small)
+            route = domestic.route(r)
+            line(route.describe(), "font-weight:bold;color:#174964")
+            line(domestic.guidance(r, room, cfg) + "。" + route.note + "。", "color:#0d5c53;font-size:14px")
+            if not route.usable and r["target"] and r["symbol"] not in room:
+                line(f'仅原标的 · 空仓首笔 ≤{min(r["target"], cfg[r["kind"]][0]):g}%，不套用到相关产品。', small)
             if r["symbol"] in extra:
-                line(extra[r["symbol"]], "font-weight:bold;color:#885427")
+                line("原标的 · "+extra[r["symbol"]], "font-weight:bold;color:#885427")
             line(r["reason"])
             for item in (describe(r),trend(r),r["detail"],r["next"] if status in ("wait","candidate") else "",
                          " · ".join(r["warnings"]) if status in ("missing","blocked") else ""):
@@ -173,6 +195,9 @@ def render(bundle, raw=""):
             text.append(r["source"])
             for i, url in enumerate(links):
                 html.append(f'<a href="{escape(url, quote=True)}" style="font-size:12px;color:#22675b">核对来源 {i+1}</a>　')
+            if route.url:
+                text.append("境内渠道资料 " + route.url)
+                html.append(f'<a href="{escape(route.url, quote=True)}" style="font-size:12px;color:#0d5c53">境内渠道资料</a>')
             html.append("</div>")
     line("怎样使用这份提醒", heading)
     line(f'同组最多 {cfg["group_cap"]}% · 整体机动仓最多 {cfg["total_cap"]}% · 同时最多 {cfg["max_names"]} 个标的。'
