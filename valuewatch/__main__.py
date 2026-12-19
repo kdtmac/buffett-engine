@@ -6,7 +6,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import china, data, mail, strategy
+from . import china, data, mail, overlap, strategy
 
 
 def build(previous):
@@ -14,11 +14,12 @@ def build(previous):
     today = now.date()
     cfg, assets = data.settings()
     rows, snapshot = strategy.scan(data.collect(assets, today), today, cfg, previous)
-    try:
-        fund = china.etf_holdings("513050")
-    except ValueError:
-        fund = ("", {})
-    bundle = dict(rows=rows, cfg=cfg, date=today.isoformat(), time=now.strftime("%Y-%m-%d %H:%M"), fund=fund)
+    bundle = dict(rows=rows, cfg=cfg, date=today.isoformat(), time=now.strftime("%Y-%m-%d %H:%M"))
+    for key, code in (("fund", "513050"), ("tech", "513180")):
+        try:
+            bundle[key] = china.etf_holdings(code)
+        except ValueError:
+            bundle[key] = ("", {})
     return bundle, snapshot
 
 
@@ -75,6 +76,7 @@ def main():
         rows = bundle["rows"]
         unavailable = [r["symbol"] for r in rows if r["status"]=="missing"]
         print(f'覆盖 {len(rows)} 项，候选 {sum(r["target"]>0 for r in rows)} 项')
+        print(overlap.explain(bundle["fund"], bundle["tech"], datetime.now(data.SH).date()))
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
                 print("## 全球低估日报 ·", bundle["time"], "北京时间", file=out)

@@ -9,22 +9,30 @@ from datetime import date
 from email.message import EmailMessage
 from html import escape
 
-from . import domestic
+from . import domestic, overlap
 
 
-def exposure(raw, fund, rows, today, cfg, room=None):
+def exposure(raw, fund, rows, today, cfg, room=None, tech=None):
     if room is None:
         room = {}
     if not raw:
-        return {}, "尚未输入持仓。下列为累计仓位上限，下单前扣除已有股票及基金内的同类敞口。"
+        # Never infer an empty internet position just because the private input is absent.
+        room.update((r["symbol"], 0) for r in rows if r["group"] == overlap.GROUP)
+        return {}, ("没有可用的个人仓位比例。中国互联网这组可能重复持有同一批公司，"
+                    "本次新增 0%。其他标的只列空仓时的参考上限。")
     try:
         room.update((r["symbol"],0) for r in rows)
         p = json.loads(raw)
         if not 0 <= (today-date.fromisoformat(p["asof"])).days <= 31:
             raise ValueError
-        weights = p["weights"]
+        if not isinstance(p["weights"], dict):
+            raise ValueError
+        weights = dict(p["weights"])
         if any(type(v) not in (float, int) or not 0 <= v <= 100 for v in weights.values()) or sum(weights.values())>100:
             raise ValueError
+        for code in ("513180", "013402", "3033.HK"):
+            if code in weights:
+                weights[overlap.TECH] = weights.get(overlap.TECH, 0) + weights.pop(code)
         ids = {r["symbol"] for r in rows}
         if set(weights)-ids-{"513050"} or not isinstance(p.get("hold", []), list) or set(p.get("hold", []))-ids:
             raise ValueError
@@ -32,7 +40,8 @@ def exposure(raw, fund, rows, today, cfg, room=None):
         for r in rows:
             group = r["group"]
             groups[group] = groups.get(group, 0) + weights.get(r["symbol"], 0)
-        groups["中国互联网"] = groups.get("中国互联网", 0) + weights.get("513050",0)
+        groups[overlap.GROUP] = groups.get(overlap.GROUP, 0) + weights.get("513050",0)
+        group_weight = groups[overlap.GROUP]
         budget = max(0, cfg["total_cap"] - sum(weights.values()))
         targets = {}
         for r in rows:
@@ -41,17 +50,39 @@ def exposure(raw, fund, rows, today, cfg, room=None):
             if s in p.get("hold", []):
                 targets[s] = "已设暂停新增"
                 continue
-            if group == "中国互联网" and weights.get("513050",0):
-                if s not in fund[1]:
+            if group == overlap.GROUP:
+                if group_weight >= cfg["group_cap"]:
+                    targets[s] = f'这组已占 {group_weight:.2f}%，达到或超过模型的 {cfg["group_cap"]}% 上限，新增 0%。'
+                    continue
+                if s == overlap.TECH:
+                    if weights.get("513050") and overlap.shared(fund, tech, today) is None:
+                        targets[s] = "基金重叠不明，暂停新增"
+                        continue
+                    if "513050" not in weights or overlap.TENCENT not in weights:
+                        targets[s] = "缺少中概互联或腾讯的持仓比例，恒生科技新增 0%。"
+                        continue
+                    if weights.get(overlap.TENCENT) and (not overlap.valid(tech, today) or overlap.TENCENT not in tech[1]):
+                        targets[s] = "缺少恒生科技重仓资料，暂停新增"
+                        continue
+                else:
+                    w = overlap.stock_weight(s, weights, fund, tech, today)
+                if w is None:
                     targets[s] = "基金重叠不明，暂停新增"
                     continue
-                w += weights["513050"]*fund[1][s]/100
             gap = max(0, min(r["target"] - w, budget, cfg["group_cap"]-groups[group]))
             groups[group] += gap
             budget -= gap
             room[s] = math.floor(gap*100)/100
-            targets[s] = f"已知敞口约{w:.2f}% · 累计最多补{room[s]:.2f}个百分点"
-        return targets, f"已计入 {p['asof']} 所填仓位，未填按零处理。仅自动穿透 513050 的已披露重仓股，其他基金重叠需手动核对。"
+            targets[s] = f"已持有约{w:.2f}% · 累计最多补{room[s]:.2f}个百分点"
+        note = f"已按 {p['asof']} 提供的比例计算，未列出的其他持仓未计入。"
+        if group_weight:
+            note += f" 中国互联网合计 {group_weight:.2f}%，股票与基金各算一次。"
+            tencent = overlap.stock_weight(overlap.TENCENT, weights, fund, tech, today)
+            if tencent is not None:
+                direct = weights.get(overlap.TENCENT, 0)
+                note += (f" 其中腾讯约 {tencent:.2f}%（直接持股 {direct:.2f}% 加上通过基金持有的"
+                         f" {tencent-direct:.2f}%），已包含在上面的合计中。")
+        return targets, note
     except Exception:
         room.update((r["symbol"],0) for r in rows)
         return {r["symbol"]: "持仓待核，暂停新增" for r in rows}, "持仓配置有误或超过31天，请更新后再评估。"
@@ -78,9 +109,17 @@ def trend(row):
     return f'跳过最近1个月，前6个月 {moves[0]:+.1f}%、前12个月 {moves[1]:+.1f}% · {state}'
 
 
-def brief(rows, room, day, cfg):
+def brief(rows, room, day, cfg, reasons=None):
     """Pick one action and one risk for the phone preview, respecting private holds."""
     candidates = [r for r in rows if r["target"] and room.get(r["symbol"], r["target"])>0]
+    held = [r for r in rows if r["target"] and r["group"] == overlap.GROUP and room.get(r["symbol"]) == 0]
+    if held and not any(domestic.size(r, room, cfg) for r in candidates):
+        focus = next((r for r in held if r["symbol"] == overlap.TECH), held[0])
+        name = "恒生科技" if focus["symbol"] == overlap.TECH else focus["name"]
+        why = (reasons or {}).get(focus["symbol"], "缺少最新持仓比例，先避免买到更多相同公司的股票")
+        return (f"境内暂不新增 · {name}新增 0%",
+                f"{name}跌幅和估值达标。{why.rstrip('。')}。",
+                "中概互联、恒生科技和直接持有的股票共用额度。已有持仓无需因此卖出。")
     unavailable = sum(r["status"]=="missing" for r in rows)
     if not candidates:
         if any(r["target"] for r in rows):
@@ -111,11 +150,11 @@ def brief(rows, room, day, cfg):
         risk = "利率再升，债券仍会跌。人民币升值也会拖累回报。"
     else:
         fact = f'回撤 {r["dd"]:.1f}%，PE 在近{r["years"]:g}年第{r["percentile"]:.1f}分位'
-        risk = "先核对基金重叠仓位和最近一期财报。"
+        risk = "先看最近一期财报，估值低也可能继续跌。"
         if r.get("momentum") and max(r["momentum"]) < 0:
             risk = "中长期动量都为负，低估仍可能继续下跌。"
-    if local and r["group"]=="中国互联网":
-        risk = "持有中概互联时，先合并腾讯等重叠仓位，未核清前暂缓。"
+    if local and r["group"]==overlap.GROUP:
+        risk = "已按填报的同组仓位扣减，重复信号不重复买。"
     if local and route.grade == "高":
         risk = "核对溢价和停复牌。" + risk
     if local and route.channel in ("券商 → 港股通", "券商 → 创业板"):
@@ -134,10 +173,11 @@ def render(bundle, raw=""):
                                         -float(r["dd"] or 0), r["symbol"]))
     room = {}
     today = date.fromisoformat(day)
-    extra, disclaimer = exposure(raw, fund, rows, today, cfg, room)
+    tech = bundle.get("tech")
+    extra, disclaimer = exposure(raw, fund, rows, today, cfg, room, tech)
     choices = [r for r in rows if r["target"]]
     missing = sum(r["status"]=="missing" for r in rows)
-    headline, why, risk = brief(rows, room, today, cfg)
+    headline, why, risk = brief(rows, room, today, cfg, extra)
     subject = f'全球低估日报 | {headline} | {day}'
     text, html = [], ['<html lang="zh-CN"><body style="margin:0;background:#f2f5f7">'
         '<div style="max-width:680px;margin:auto;padding:18px;font:15px/1.65 sans-serif;color:#1b3041">']
@@ -160,13 +200,8 @@ def render(bundle, raw=""):
     line(f"境内渠道核对日 {domestic.REVIEWED}。仅原证券和同指数产品沿用上限，中低匹配仅供比较。"
          "未实时核验权限、限购、停牌与溢价，无法确认或最小一手超预算就跳过。", small)
     line(disclaimer, small)
-    if any(r["group"] == "中国互联网" for r in choices):
-        line("已有中概互联仓位时，先核对恒生科技、腾讯和阿里等重叠敞口。未核清前，这组暂不加仓。", small)
-    if fund[1].get("0700.HK"):
-        line(f'持有中概互联 513050 时，每 1% 基金仓位约含 {fund[1]["0700.HK"]/100:.3f}% 腾讯敞口'
-             f'（{fund[0]} 披露，权重会变）。', small)
-    else:
-        line("513050 持仓数据未核实，持有时需先核对腾讯、阿里等重叠风险。", small)
+    if any(r["group"] == overlap.GROUP for r in rows):
+        line(overlap.explain(fund, tech, today), small)
     states = [("candidate","原策略候选"), ("blocked","基本面或现金流待复核"), ("budget","预算限制"),
               ("wait","等待条件"), ("watch","观察资产"), ("missing","数据不足")]
     for status, title in states:
@@ -178,6 +213,8 @@ def render(bundle, raw=""):
             text.append("")
             html.append('<div style="background:#fff;border-radius:8px;margin:10px 0;padding:10px 15px">')
             action = f'原标的第{r["stage"]}档 ≤{r["target"]:g}%' if r["target"] else "暂不新增"
+            if r["target"] and room.get(r["symbol"]) == 0:
+                action = "通过筛选，但本次新增 0%"
             line(f'{r["name"]}　{r["trade"]}　{action} {r["change"]}', "font-weight:bold")
             route = domestic.route(r)
             line(route.describe(), "font-weight:bold;color:#174964")
@@ -200,6 +237,8 @@ def render(bundle, raw=""):
                 html.append(f'<a href="{escape(route.url, quote=True)}" style="font-size:12px;color:#0d5c53">境内渠道资料</a>')
             html.append("</div>")
     line("怎样使用这份提醒", heading)
+    line("回撤 30% 指从近一年高点跌了 30%。市盈率（PE）分位 5% 指过去约 5% 的样本估值比现在低或相同。"
+         "这些数字不能预测是否见底。债券看收益率分位，收益率越高，分位越高。", small)
     line(f'同组最多 {cfg["group_cap"]}% · 整体机动仓最多 {cfg["total_cap"]}% · 同时最多 {cfg["max_names"]} 个标的。'
          '有定投或其他账户持仓时合并检查，留意汇率、跨境基金溢价、交易费和最小交易单位。', small)
     line("年高取 252 个交易日最高收盘。指数可能采用跟踪基金估值。个股要核实利润、现金流和商业模式，"
