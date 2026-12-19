@@ -1,5 +1,7 @@
 # Percent of total investable assets. Tune only after reviewing RESEARCH.md.
-version = "1.0"
+version = "1.1"
+# Trend is displayed. True would impose the experimental weak-momentum cap.
+momentum_guard = false
 drawdowns = [20, 30, 40]
 pe_ranks = [20, 10, 5]
 yield_ranks = [80, 90, 97]

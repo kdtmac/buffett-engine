@@ -1,6 +1,6 @@
 # buffett-engine
 
-> [全球低估日报](valuewatch/README.md)　每天北京时间 08:17 扫描中外股票、指数和美债，列出候选、累计仓位上限与暂停原因。可查看[运行状态](https://github.com/kdtmac/buffett-engine/actions/workflows/valuewatch.yml)和[历史压力测试](valuewatch/RESEARCH.md)。
+> [全球低估日报](valuewatch/README.md)　每天北京时间 08:17 扫描中外股票、指数和美债，列出候选、累计仓位上限与暂停原因。可查看[运行状态](https://github.com/kdtmac/buffett-engine/actions/workflows/valuewatch.yml)、[近三年日线回测](valuewatch/BACKTEST.md)和[历史压力测试](valuewatch/RESEARCH.md)。
 
 > 📮 **每日信号 Action**：513870（纳指100ETF）趋势闸门 + 股灾网格 + QDII 溢价预警，每交易日收盘后自动邮件提醒 —— 见 [signals/README.md](signals/README.md)。
 

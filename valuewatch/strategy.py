@@ -50,6 +50,27 @@ def quality(d, today):
     return problems
 
 
+def momentum(prices):
+    """Simple 6- and 12-month price moves to one month ago, in local currency."""
+    if len(prices) < 274:
+        return None
+    recent = prices[-22][1]
+    starts = (prices[-148][1], prices[-274][1])
+    if not all(v and math.isfinite(v) and v > 0 for v in (recent, *starts)):
+        return None
+    return tuple(100*(recent/v - 1) for v in starts)
+
+
+def apply_momentum(row, guarded):
+    """A comparison rule. Never promote a falling asset or gate bond yields."""
+    m = row.get("momentum")
+    if guarded and row["kind"] in ("stock","index") and (not m or max(m)<0) and row["stage"] > 1:
+        row["stage"] = 1
+        row["reason"] += "，中长期走势均弱或数据不足，只开放首档"
+        row["next"] = "至少一个动量窗口回到非负后再复核升档"
+    return row
+
+
 def assess(asset, d, today, cfg):
     kind = asset["kind"]
     r = dict(asset, asof=None, close=None, peak=None, dd=None, pe=None, percentile=None, yield_pct=None,
@@ -59,7 +80,8 @@ def assess(asset, d, today, cfg):
         r.update(reason=reason, status=status)
         return r
 
-    prices = sorted(dict(d.get("prices", [])).items())[-252:]
+    history = sorted(dict(d.get("prices", [])).items())
+    prices = history[-252:]
     if not prices:
         return stop("缺少收盘价")
     when, close = prices[-1]
@@ -73,6 +95,8 @@ def assess(asset, d, today, cfg):
     r.update(asof=when, close=round(close, 4), peak=round(peak, 4), dd=round(dd, 3))
     if any(abs(y[1]/x[1]-1) > .35 for x, y in zip(prices, prices[1:])):
         return stop("单日变动超35%，待复核除权或异常价格")
+    if kind in ("stock", "index"):
+        r["momentum"] = momentum(history)
     if kind == "watch":
         return stop("只观察分散风险作用，无估值买入信号", "watch")
     if kind == "bond":
@@ -130,7 +154,7 @@ def assess(asset, d, today, cfg):
             return stop("低估值，等待回撤" if cheap else ("回撤较深，估值未达标" if draw else "等待回撤和低估值"), "wait")
         r["reason"] = "回撤和估值达标" + ("，财报通过" if kind=="stock" else "")
     r.update(stage=level, status="eligible")
-    return r
+    return apply_momentum(r, cfg.get("momentum_guard", False))
 
 
 def allocate(rows, cfg, previous):

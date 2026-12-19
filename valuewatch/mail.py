@@ -10,10 +10,13 @@ from email.message import EmailMessage
 from html import escape
 
 
-def exposure(raw, fund, rows, today, cfg):
+def exposure(raw, fund, rows, today, cfg, room=None):
+    if room is None:
+        room = {}
     if not raw:
         return {}, "尚未输入持仓。下列为累计仓位上限，下单前扣除已有股票及基金内的同类敞口。"
     try:
+        room.update((r["symbol"],0) for r in rows)
         p = json.loads(raw)
         if not 0 <= (today-date.fromisoformat(p["asof"])).days <= 31:
             raise ValueError
@@ -44,9 +47,11 @@ def exposure(raw, fund, rows, today, cfg):
             gap = max(0, min(r["target"] - w, budget, cfg["group_cap"]-groups[group]))
             groups[group] += gap
             budget -= gap
+            room[s] = math.floor(gap*100)/100
             targets[s] = f"已知敞口约{w:.2f}% · 最多补{math.floor(gap*100)/100:.2f}个百分点"
         return targets, f"已计入 {p['asof']} 所填仓位，未填按零处理。仅自动穿透 513050 的已披露重仓股，其他基金重叠需手动核对。"
     except Exception:
+        room.update((r["symbol"],0) for r in rows)
         return {r["symbol"]: "持仓待核，暂停新增" for r in rows}, "持仓配置有误或超过31天，请更新后再评估。"
 
 
@@ -63,30 +68,77 @@ def describe(r):
     return " · ".join(parts)
 
 
+def trend(row):
+    moves = row.get("momentum")
+    if not moves:
+        return ""
+    state = "两个周期均弱" if max(moves)<0 else "两个周期均强" if min(moves)>0 else "方向分化"
+    return f'跳过最近1个月，前6个月 {moves[0]:+.1f}%、前12个月 {moves[1]:+.1f}% · {state}'
+
+
+def brief(rows, room, day, cfg):
+    """Pick one action and one risk for the phone preview, respecting private holds."""
+    candidates = [r for r in rows if r["target"] and room.get(r["symbol"], r["target"])>0]
+    unavailable = sum(r["status"]=="missing" for r in rows)
+    if not candidates:
+        if any(r["target"] for r in rows):
+            return "暂不新增", "持仓、同类上限或资料核对限制了新增仓位。", "下方模型上限只供对照。"
+        if unavailable == len(rows):
+            return "行情不全，暂停判断", "暂无可核实的信号。", "等数据恢复后复核。"
+        stopped = next((r for r in rows if r["change"]=="暂停新增"), None)
+        reason = (f'{stopped["trade"]} 暂停新增，{stopped["reason"]}。' if stopped else
+                  "没有通过全部条件的新增机会，保留机动资金。")
+        return "今天不加仓", reason, "原有定投单独判断，信号消失不自动卖出。"
+    changes = [r for r in candidates if r["change"]=="上调"]
+    r = (changes or candidates)[0]
+    status = "周末只复核" if day.weekday() >= 5 else "优先复核"
+    if changes:
+        status += " · 上限上调"
+    elif all(x["change"] in ("延续","下调") for x in candidates):
+        status = "没有升档，勿重复加仓"
+    focus = f'{status} · {r["trade"]} {r["name"]}'
+    if r["kind"]=="bond":
+        fact = f'{r["param"]}年期美债收益率 {r["yield_pct"]:.2f}%，近5年第{r["percentile"]:.0f}分位'
+        risk = "利率再升，债券仍会跌。人民币升值也会拖累回报。"
+    else:
+        fact = f'回撤 {r["dd"]:.1f}%，PE 在近{r["years"]:g}年第{r["percentile"]:.1f}分位'
+        risk = "先核对基金重叠仓位和最近一期财报。"
+        if r.get("momentum") and max(r["momentum"]) < 0:
+            risk = "中长期动量都为负，低估仍可能继续下跌。"
+    if r["group"]=="中国互联网":
+        risk = "持有中概互联时，先合并腾讯等重叠仓位，未核清前暂缓。"
+    first = min(r["target"],cfg[r["kind"]][0])
+    size = (f'核对后最多补 {min(first,room[r["symbol"]]):g} 个百分点'
+            if r["symbol"] in room else f'空仓首笔 ≤{first:g}%')
+    return focus, f'{fact}。{size}，累计 ≤{r["target"]:g}%。', risk
+
+
 def render(bundle, raw=""):
     rows = bundle["rows"]
     cfg, day, fund = bundle["cfg"], bundle["date"], bundle["fund"]
     rows = sorted(rows, key=lambda r: (not r["target"], -r["stage"], r["kind"]=="stock",
                                         -float(r["dd"] or 0), r["symbol"]))
-    extra, disclaimer = exposure(raw, fund, rows, date.fromisoformat(day), cfg)
+    room = {}
+    today = date.fromisoformat(day)
+    extra, disclaimer = exposure(raw, fund, rows, today, cfg, room)
     choices = [r for r in rows if r["target"]]
-    total = sum(r["target"] for r in choices)
     missing = sum(r["status"]=="missing" for r in rows)
-    highlights = "、".join(f'{r["name"]} {r["trade"]} ≤{r["target"]:g}%' for r in choices[:4])
-    subject = f'全球低估日报 | {day} | ' + (f'{len(choices)} 个候选 · {choices[0]["trade"]}' if choices else "暂无新增")
-    intro = (f"优先复核 {highlights}。共{len(choices)}项，模型上限合计 {total:g}%。"
-             if choices else "今日暂无通过全部条件的新增机会，保留机动资金。")
-    if missing:
-        intro += f" {missing} 项数据不足，暂停判断。"
-    text, html = [subject], ['<html lang="zh-CN"><body style="margin:0;background:#f2f5f7">'
+    headline, why, risk = brief(rows, room, today, cfg)
+    subject = f'全球低估日报 | {headline} | {day}'
+    text, html = [], ['<html lang="zh-CN"><body style="margin:0;background:#f2f5f7">'
         '<div style="max-width:680px;margin:auto;padding:18px;font:15px/1.65 sans-serif;color:#1b3041">']
     def line(s, style=""):
         text.append(s)
         html.append(f'<div style="margin:6px 0;{style}">{escape(s)}</div>')
     heading = "font-weight:bold;font-size:18px;color:#0d5c53;margin-top:22px"
     small = "font-size:13px;color:#526579"
+    html.append('<div style="background:#103f3c;color:#fff;border-radius:12px;padding:14px 18px">')
+    line("TL;DR ｜ " + headline, "font-size:20px;font-weight:bold")
+    line(why, "color:#ecfffb;font-size:16px")
+    line("留意 · "+risk,"color:#ffdc9c;font-size:14px")
+    html.append("</div>")
     line(f'全球低估日报　{bundle["time"]} 北京时间 · v{cfg["version"]}', small)
-    line(intro, "font-size:21px;font-weight:bold")
+    line(f'扫描 {len(rows)} 项 · 模型候选 {len(choices)} 项 · 数据不足 {missing} 项', small)
     line("仓位均占全部可投资资产。当天显示的是累计上限，不能按日重复买入。信号消失只暂停新增，无自动卖出指令。")
     line(disclaimer, small)
     if any(r["group"] == "中国互联网" for r in choices):
@@ -108,12 +160,12 @@ def render(bundle, raw=""):
             html.append('<div style="background:#fff;border-radius:8px;margin:10px 0;padding:10px 15px">')
             action = f'第{r["stage"]}档 ≤{r["target"]:g}%' if r["target"] else "暂不新增"
             line(f'{r["name"]}　{r["trade"]}　{action} {r["change"]}', "font-weight:bold")
-            if r["target"] and r["stage"] > 1:
+            if r["target"] and r["stage"] > 1 and r["symbol"] not in room:
                 line(f'若从零建仓，首笔上限 {min(r["target"], cfg[r["kind"]][0]):g}%，复核后再分批。', small)
             if r["symbol"] in extra:
                 line(extra[r["symbol"]], "font-weight:bold;color:#885427")
             line(r["reason"])
-            for item in (describe(r),r["detail"],r["next"] if status in ("wait","candidate") else "",
+            for item in (describe(r),trend(r),r["detail"],r["next"] if status in ("wait","candidate") else "",
                          " · ".join(r["warnings"]) if status in ("missing","blocked") else ""):
                 if item:
                     line(item, small)
@@ -127,6 +179,9 @@ def render(bundle, raw=""):
          '有定投或其他账户持仓时合并检查，留意汇率、跨境基金溢价、交易费和最小交易单位。', small)
     line("年高取 252 个交易日最高收盘。指数可能采用跟踪基金估值。个股要核实利润、现金流和商业模式，"
          "现金流数据补齐且改善后才重新评估。美债按收益率分位独立筛选。仅供研究，不代下单。", small)
+    url = "https://github.com/kdtmac/buffett-engine/blob/main/valuewatch/BACKTEST.md"
+    text.append("近三年日线回测及局限 " + url)
+    html.append(f'<a href="{url}" style="color:#0d5c53">查看近三年回测、交易和对照组</a>')
     html.append("</div></body></html>")
     return subject, "\n".join(text), "".join(html)
 

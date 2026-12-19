@@ -78,6 +78,8 @@ def main():
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
                 print("## 全球低估日报 ·", bundle["time"], "北京时间", file=out)
+                intro = mail.render(bundle)[1].splitlines()[:3]
+                print("\n\n".join(intro), "\n", file=out)
                 print("以下为公开模型的累计上限，未扣除实际持仓。没有信号时暂停新增。", file=out)
                 print("\n|工具|收盘日期|回撤|模型上限|原因|\n|---|---|---:|---:|---|", file=out)
                 for row in sorted(rows, key=lambda r: -r["target"]):

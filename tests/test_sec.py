@@ -1,6 +1,7 @@
 """All SEC tests run without a network connection or credentials."""
 import os
 import unittest
+from datetime import date, timedelta
 from unittest.mock import patch
 
 from valuewatch import sec
@@ -83,6 +84,24 @@ class SECProviderTest(unittest.TestCase):
         data = sec.fetch("42", [("2026-08-04", 120)], AGENT, splits=[])
         self.assertAlmostEqual(data["revenue_growth"], 1400 / 1100 - 1)
         self.assertEqual(data["fcf"], 140)
+
+    def test_retail_fiscal_calendar(self):
+        self.raw["facts"]["us-gaap"].clear()
+        start = date(2023, 1, 1)
+        for year in range(3):
+            for weeks in (12, 24, 36, 52):
+                finish = start + timedelta(weeks=weeks, days=-1)
+                filed = finish + timedelta(days=20)
+                statement(self.raw, start.isoformat(), finish.isoformat(), filed.isoformat(),
+                          (year + 1) * weeks, form="10-K" if weeks == 52 else "10-Q")
+                if year == 2 and weeks != 52:
+                    price_day = (filed + timedelta(days=1)).isoformat()
+                    data = sec.fetch("42", [(price_day, 100)], AGENT, splits=[])
+                    self.assertEqual(data["report_date"], finish.isoformat())
+                    self.assertEqual(data["fcf"], 104 + weeks)
+                    self.assertEqual(data["previous_fcf"], 52 + weeks)
+                    self.assertAlmostEqual(data["pe_history"][-1][1], 1000 / (104 + weeks))
+            start += timedelta(weeks=52)
 
     def test_missing_or_disjoint_cash_data_never_becomes_zero(self):
         self.raw["facts"]["us-gaap"]["PaymentsToAcquirePropertyPlantAndEquipment"]["units"]["USD"][-1]["end"] = "2025-12-30"

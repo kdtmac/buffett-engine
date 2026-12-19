@@ -10,7 +10,7 @@ on:
         default: true
   push:
     branches: [main]
-    paths: ['.github/workflows/valuewatch.yml']
+    paths: ['.github/workflows/valuewatch.yml', 'valuewatch/**', 'tests/**']
 
 permissions:
   contents: write  # Only the archive step receives this token for writing snapshots
@@ -32,7 +32,7 @@ jobs:
       - name: Offline tests
         run: python3 -m unittest discover -s tests -q
       - name: Read recent model history
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && github.event_name != 'push' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |

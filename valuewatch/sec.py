@@ -69,7 +69,9 @@ def _filings(data, cutoff):
                 if key == "shares" and val <= 0:
                     continue
                 days = (end - start).days + 1
-                if min(abs(days - n) for n in (91, 182, 274, 365)) > 14:
+                # Retail 12/24/36-week YTDs. Only week 36 falls outside the
+                # regular windows. Keep the exception exact to avoid stubs.
+                if days != 36 * 7 and min(abs(days - n) for n in (91, 182, 274, 365)) > 14:
                     continue
                 events[filed][key, start, end] = val
     return sorted(events.items())
