@@ -66,7 +66,7 @@ def main():
             previous = json.loads(file.read_text())
             if previous.get("date") == datetime.now(data.SH).date().isoformat():
                 (path/"skip").touch()
-                print("今日已有发送记录")
+                print("今日已有对应记录，跳过重复计算")
                 return 0
     bundle, snapshot = build(previous)
     if args.prepare:

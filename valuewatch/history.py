@@ -103,12 +103,12 @@ def previous(today=None):
     try:
         return _read(today) or _read(today - timedelta(days=1)) or {}
     except Exception as exc:
-        print(f"::warning::读取日报历史失败（{type(exc).__name__}），无法核对已发送记录")
+        print(f"::warning::读取日报历史失败（{type(exc).__name__}），无法对比历史信号")
         return {}
 
 
 def publish(data, pending=False):
-    """Keep unconfirmed observations separate so a mail retry stays possible."""
+    """Write daily public signals. Older observations remain readable for review."""
     snapshot = public(data)
     day = _day(snapshot["date"])
     sha = os.environ.get("GITHUB_SHA", "")

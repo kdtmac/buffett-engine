@@ -160,7 +160,12 @@ def send(content):
     msg.set_content(content[1])
     msg.add_alternative(content[2], subtype="html")
     ctx = ssl.create_default_context()
-    with smtplib.SMTP_SSL(host, port, context=ctx, timeout=30) as smtp:
+    starttls = port in (25, 587)
+    client = (smtplib.SMTP(host, port, timeout=30) if starttls
+              else smtplib.SMTP_SSL(host, port, context=ctx, timeout=30))
+    with client as smtp:
+        if starttls:
+            smtp.starttls(context=ctx)
         smtp.login(user, password)
         if smtp.send_message(msg, from_addr=user, to_addrs=[to]):
             raise RuntimeError("delivery refused")

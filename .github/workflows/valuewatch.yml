@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 只测试数据，不发邮件或写历史
+        description: 只测试数据，不写历史
         type: boolean
         default: true
   push:
@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       - name: Offline tests
         run: python3 -m unittest discover -s tests -q
-      - name: Read last delivery
+      - name: Read recent model history
         if: ${{ !inputs.dry_run }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -43,28 +43,14 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: timeout 12m python3 -m valuewatch --prepare "$RUNNER_TEMP/watch"
-      - name: Deliver to QQ
-        id: mail
-        if: ${{ !cancelled() && !inputs.dry_run && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
-        env:
-          QQ_MAIL: ${{ secrets.QQ_MAIL }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASS: ${{ secrets.SMTP_PASS }}
-          MAIL_TO: ${{ secrets.MAIL_TO }}
-          VALUEWATCH_PORTFOLIO: ${{ secrets.VALUEWATCH_PORTFOLIO }}
-        run: python3 -m valuewatch --deliver "$RUNNER_TEMP/watch"
       - name: Archive only public model signals
         id: archive
         if: ${{ !cancelled() && !inputs.dry_run && steps.scan.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          if test -f "$RUNNER_TEMP/watch/sent"; then
+          if test -f "$RUNNER_TEMP/watch/public.json"; then
             python3 -m valuewatch.history publish "$RUNNER_TEMP/watch/public.json"
-          elif test -f "$RUNNER_TEMP/watch/public.json"; then
-            python3 -m valuewatch.history observe "$RUNNER_TEMP/watch/public.json"
           fi
       - name: Schedule monthly review
         id: period

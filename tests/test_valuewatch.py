@@ -130,3 +130,24 @@ class SingleMailbox(unittest.TestCase):
             os.environ["QQ_MAIL"] = v
             with self.assertRaises(ValueError):
                 mail.credentials()
+
+class TransportSecurity(unittest.TestCase):
+    @patch.dict(os.environ, {"SMTP_PORT":"587","SMTP_HOST":"smtp.example.org","SMTP_USER":"test@example.org",
+                             "SMTP_PASS":"dummy","MAIL_TO":"test@qq.com"},clear=True)
+    @patch("valuewatch.mail.smtplib.SMTP")
+    def test_starttls_before_login(self, smtp):
+        channel = smtp.return_value.__enter__.return_value
+        channel.send_message.return_value = {}
+        mail.send(("subject", "text", "<p>body</p>"))
+        self.assertEqual([c[0] for c in channel.method_calls],["starttls","login","send_message"])
+
+    @patch.dict(os.environ, {"SMTP_PORT":"587","SMTP_HOST":"smtp.example.org","SMTP_USER":"test@example.org",
+                             "SMTP_PASS":"dummy","MAIL_TO":"test@qq.com"},clear=True)
+    @patch("valuewatch.mail.smtplib.SMTP")
+    def test_no_login_if_tls_fails(self, smtp):
+        channel = smtp.return_value.__enter__.return_value
+        channel.starttls.side_effect = OSError("TLS unavailable")
+        with self.assertRaises(OSError):
+            mail.send(("subject", "text", "<p>body</p>"))
+        channel.login.assert_not_called()
+        channel.send_message.assert_not_called()

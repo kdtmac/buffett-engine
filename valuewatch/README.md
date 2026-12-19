@@ -1,6 +1,6 @@
 # 全球低估日报
 
-每天北京时间 **08:17** 计划发送一封 QQ 邮件。周末沿用最近有效收盘日，邮件列出行情和估值各自的日期。GitHub 可能排队或延迟。[查看运行](https://github.com/kdtmac/buffett-engine/actions/workflows/valuewatch.yml) · [改标的池](universe.toml) · [历史压力测试](RESEARCH.md) · [已发送的公开信号](https://github.com/kdtmac/buffett-engine/tree/valuewatch-history/snapshots)
+每天北京时间 **08:17** 计划运行公开筛选，另由独立的私有工作流负责 QQ 日报。周末沿用最近有效收盘日，分别标明行情和估值日期。GitHub 可能排队或延迟。[查看运行](https://github.com/kdtmac/buffett-engine/actions/workflows/valuewatch.yml) · [改标的池](universe.toml) · [历史压力测试](RESEARCH.md) · [公开信号历史](https://github.com/kdtmac/buffett-engine/tree/valuewatch-history/snapshots)
 
 ## 怎样读信
 
@@ -20,13 +20,13 @@
 
 ## 配置和运行
 
-工作流 [valuewatch.yml](../.github/workflows/valuewatch.yml) 与原 513870 任务相互独立。最简配置是在 [Actions Secrets](https://github.com/kdtmac/buffett-engine/settings/secrets/actions/new) 添加一个名为 `QQ_MAIL` 的 Secret。第一行填完整 QQ 邮箱，第二行填邮箱的 SMTP 授权码。此方式固定通过 smtp.qq.com 的 465 端口发给自己。请勿将授权码贴到代码、聊天或日志。
+工作流 [valuewatch.yml](../.github/workflows/valuewatch.yml) 独立于原 513870 任务，仅运行测试、扫描、公开归档及复盘。手动运行默认仅测试，取消 dry_run 才写入历史。同一天只存一次结果。美股使用已有 EDGAR 联络标识，也可用 `SEC_USER_AGENT` 覆盖。
 
-也兼容原工作流的五项配置，未设置 `QQ_MAIL` 时读取 `SMTP_HOST`、`SMTP_PORT`（默认465）、`SMTP_USER`、`SMTP_PASS`、`MAIL_TO`。只接受单个 qq.com 或 vip.qq.com 收件人，走 SMTP SSL。美股申报默认复用仓库原有 EDGAR 标识，可由 `SEC_USER_AGENT` 覆盖，须含有效公开联络邮箱。无需公开添加密钥。
+发信工作流在持有邮件凭据的私有仓库运行，固定使用已验证的代码提交，独立取数。升级筛选逻辑或调整配置后请同步更新私有工作流中的固定版本。两边实际启动时间和行情可能有差异。请勿将邮箱、授权码或持仓写入公开仓库。
 
-在 Actions 页面选择 Run workflow 默认仅测试，取消 dry_run 后可发送。首次合入工作流及之后修改该 YAML 会运行一次。当天成功归档后跳过重复投递。网络超时、SMTP 接收后断线、历史分支写入失败时无法保证严格只发一次，重跑前请查收件箱。工作流没有读取邮箱的权限。
+发信端使用 `SMTP_HOST`、`SMTP_PORT`（默认465）、`SMTP_USER`、`SMTP_PASS`、`MAIL_TO`，也支持优先读取两行格式的 `QQ_MAIL`。仅接受单个 QQ 收件人。端口 25、587 强制 STARTTLS，其他端口使用隐式 TLS。只有发信步骤需要这些配置。
 
-可选的 `VALUEWATCH_PORTFOLIO` **只放在 Actions Secret**。下面是格式示例，日期换成实际更新日，权重填占全部可投资资产的百分数。请勿将个人仓位、地址或授权码写入公开文件或日志。
+可选的 `VALUEWATCH_PORTFOLIO` **只放在私有发信仓库的 Actions Secret**。下面是格式示例，日期换成实际更新日，权重填占全部可投资资产的百分数。请勿将个人仓位、地址或授权码写入公开文件或日志。
 
 ```json
 {"asof":"2026-12-19","weights":{"AAPL":1.0,"^NDX":2.0,"513050":1.0},"hold":["MSFT"]}
@@ -47,12 +47,12 @@ python3 -m valuewatch.research --as-of 2026-12-18 --events
 1. 在 [universe.toml](universe.toml) 新增一行即可使用现有数据源。顺序为代码、名称、可交易代码、模型、数据源、风险组、单位、美股 CIK 或国债期限。调整规则时更新 version，保留旧版结果。
 2. [data.py](data.py) 汇总行情和美债收益率。[china.py](china.py) 用中证指数、东方财富、腾讯和百度等公开数据，A 港股看累计报表同比，资本支出缺项时不补零。港股 PE 可能是间隔采样。[indices.py](indices.py) 用同源 ETF 持仓月度估值或港股指数周度数据，恒生科技以 3033.HK 计回撤。[sec.py](sec.py) 用 SEC 披露次日可得的滚动利润和拆股调整股本估算 PE，营业现金流减现金资本开支近似自由现金流。
 3. [strategy.py](strategy.py) 仅处理传入的数据和预算。[mail.py](mail.py) 只在发信步骤读取私人仓位。Yahoo 行情用 close，A 港股价格会受除权影响，单日跳变超过35%或行情超过5天、估值超过10天即停评。接口变更或异常时会缺项，请核对邮件所列来源。
-4. [history.py](history.py) 在邮件服务器接收后，将日期、版本、代码、价格、峰值、回撤、PE、分位、利率、档位及公共模型仓位写入独立的 `valuewatch-history` 分支。发送已确认的日报在 snapshots 目录，未确认的采集结果单独放在 observations，不会阻塞当天补发。两处均按日只创建一次，不写用户持仓和邮件信息。需要 Actions 具备仓库内容写权限。公共仓库长期无活动可能被 GitHub 自动停用，届时在 Actions 页面重新启用。请定期检查 [计划任务状态](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)。
+4. [history.py](history.py) 将日期、版本、代码、价格、峰值、回撤、PE、分位、利率、档位及公共模型仓位写入独立的 `valuewatch-history` 分支。新信号在 snapshots 目录，早期观察记录在 observations。归档与发信互相独立，按日只创建一次，不写用户持仓和邮件信息。需要 Actions 具备仓库内容写权限。公共仓库长期无活动可能被 GitHub 自动停用，届时在 Actions 页面重新启用。请定期检查 [计划任务状态](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)。
 5. 每次修改前重跑离线测试和 [同口径回放](RESEARCH.md)。先按版本分组检验新样本，关注最差下行、样本数量及缺失覆盖率，再决定是否调整参数，避免在少数成功案例上反复调参。
 
 ## 实盘信号的后续检验
 
-每月1日及工作流首次部署时，Actions 运行摘要会按模型版本和代码展示信号出现后 21、63、252 个报价日的涨跌中位数、最大峰谷回撤、待满期及中断数量。统计覆盖归档的公共模型信号，当日确认记录优先于未确认记录，绝不使用实际持仓。换版本不重复归因，连续正目标只记一次。价格样本稀疏、复权变动和交易成本都会影响解释。不会根据少数胜负自动改变仓位。
+每月1日及工作流首次部署时，Actions 运行摘要会按模型版本和代码展示信号出现后 21、63、252 个报价日的涨跌中位数、最大峰谷回撤、待满期及中断数量。统计覆盖归档的公共模型信号，同日 snapshots 优先于 observations，绝不使用实际持仓。换版本不重复归因，连续正目标只记一次。价格样本稀疏、复权变动和交易成本都会影响解释。不会根据少数胜负自动改变仓位。
 
 可在项目根目录离线复核已下载的快照。在另一目录检出历史分支，用以下命令读取。
 
