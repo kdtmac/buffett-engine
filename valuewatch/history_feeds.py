@@ -21,9 +21,9 @@ def currency(symbol):
     return "CNY" if symbol.endswith((".SS",".SZ")) else "HKD" if symbol.endswith(".HK") else "USD"
 
 
-def treasury(end):
+def treasury(end, first_year=None):
     rates = {"10": {}, "20": {}}
-    for year in range(end.year-8, end.year+1):
+    for year in range(first_year or end.year-8, end.year+1):
         root = ET.fromstring(data.read(data.TREASURY + str(year)))
         for row in root.findall(".//{*}properties"):
             day = row.findtext("{*}NEW_DATE")[:10]

@@ -78,7 +78,7 @@ def _available(row, hk, notices):
     return end + timedelta(days=125 if annual else 95), "lag"
 
 
-def _replay(income, cash, hk, notices, through):
+def _replay(income, cash, hk, notices, through, first_year=2023):
     events = {}
     for is_cash, rows in ((False, income), (True, cash)):
         for row in rows:
@@ -95,7 +95,7 @@ def _replay(income, cash, hk, notices, through):
             else:
                 financials[end] = row
                 bases[end] = basis
-        if day.year < 2023 or not financials:
+        if day.year < first_year or not financials:
             continue
         end = max(financials)
         if (day - end).days > 170:  # strategy.quality rejects older periods
@@ -108,7 +108,7 @@ def _replay(income, cash, hk, notices, through):
     return reports
 
 
-def history(asset: dict, *, through: date | None = None) -> dict:
+def history(asset: dict, *, through: date | None = None, first_year: int = 2023) -> dict:
     """Map availability ISO date to the most recent observable report."""
     symbol = asset["symbol"].upper()
     if (asset.get("kind", "stock") != "stock" or
@@ -126,4 +126,4 @@ def history(asset: dict, *, through: date | None = None) -> dict:
     code = ticker + "." + exchange
     today = datetime.now(china._CHINA).date()
     return _replay(_rows(code, hk, False), _rows(code, hk, True), hk, notices,
-                   min(through or today, today))
+                   min(through or today, today), first_year)

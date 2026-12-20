@@ -6,6 +6,8 @@
 
 **v1.2 增加[指数观察及对照回测](EARLY.md)**。邮件先讲今天是否需要操作，再单独列出多年低位、极低市盈率分位和政策公布后仍低估的指数。三类提醒默认只观察，仓位不叠加。可核对[历史提醒明细](results/early/observations.csv)与[政策事件表](policy_events.json)。
 
+[新增七年模拟账户复盘](PORTFOLIO.md) · [每日持仓](results/portfolio/weights.csv) · [逐笔调整](results/portfolio/trades.csv) · [错过的反弹](results/portfolio/rebounds.csv)。底仓与退出对照仅用于回测，邮件仍按 v1.2 运行。
+
 ## 怎样读信
 
 **TL;DR** 先列有境内路径且有仓位空间的候选，再提示哪些原信号缺少合适替代。主体仍覆盖整个标的池，包括等待和数据不足的标的。仓位资料过期或没有剩余额度时不在摘要提示买入。连续信号不重复加仓。

@@ -74,7 +74,7 @@ def world_multiple(symbol, levels, prices, day, lag=0):
     return dict(pe=pe,pe_asof=stamp,pe_percentile=rank,pe_years=years)
 
 
-def signals(inputs, start, end, cfg, publication_lag=0, *, warnings=False):
+def signals(inputs, start, end, cfg, publication_lag=0, *, warnings=False, observer=None):
     """Run the same price, quality, multiple and yield tests as the daily report."""
     candidates, audit = defaultdict(list), {}
     calendar_events = policy.history() if warnings else []
@@ -101,6 +101,8 @@ def signals(inputs, start, end, cfg, publication_lag=0, *, warnings=False):
             r = strategy.assess(asset, payload, now+DAY, {**cfg, "momentum_guard":False})
             if warnings and asset["kind"] == "index":
                 early.measure(r, payload["prices"], policy.recent(calendar_events, now + DAY))
+            if observer is not None:
+                observer(day, r, payload)
             counts[r["status"]] += 1
             if r["stage"] or r.get("early"):
                 candidates[day].append(r)
